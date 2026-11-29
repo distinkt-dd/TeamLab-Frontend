@@ -29,3 +29,8 @@
   max-width: 286px;
   display: block;
 }
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .chooseRole {
+  background: var(--gradient-night);
+}

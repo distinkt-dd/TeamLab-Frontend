@@ -27,3 +27,8 @@
   max-width: 286px;
   margin: 0 auto;
 }
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .form {
+  background: var(--gradient-night);
+}

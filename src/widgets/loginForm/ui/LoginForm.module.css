@@ -65,6 +65,15 @@
   color: var(--accent-blue-color);
 }
 
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .form {
+  background: var(--gradient-night);
+}
+
+:global([data-theme='dark']) .resetLink {
+  color: var(--line-color-white);
+}
+
 .TRImg {
   position: absolute;
   width: 475px;

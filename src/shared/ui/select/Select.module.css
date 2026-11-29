@@ -210,3 +210,29 @@
     max-width: calc(100vw - 40px) !important;
   }
 }
+
+/* Тёмная тема (макет «Все проекты») */
+:global([data-theme='dark']) .trigger,
+:global([data-theme='dark']) .placeholder,
+:global([data-theme='dark']) .hasValue {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .sizeS .trigger {
+  border-radius: 4px;
+}
+
+:global([data-theme='dark']) .tagTrigger {
+  border-color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .trigger svg [stroke='#2C2C2E'] {
+  stroke: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .dropdown {
+  background-color: var(--neutral-secondary-color, #2c2c2e);
+  color: var(--neutral-default-color, #ffffff);
+  backdrop-filter: blur(15px);
+  border-radius: 4px;
+}

@@ -12,7 +12,7 @@ export const FindTeamStep: React.FC<FindTeamStepProps> = ({
   text,
 }: FindTeamStepProps) => {
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-step={step}>
       <span className={styles.step}>Шаг {step}</span>
       <h3 className={styles.title}>{title}</h3>
       <p className={styles.text}>{text}</p>

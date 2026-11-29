@@ -112,3 +112,52 @@
   font-size: 16px;
   position: absolute;
 }
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .primary {
+  color: var(--neutral-default-color, #ffffff);
+  border-color: var(--line-color-white, rgba(255, 255, 255, 0.4));
+}
+
+:global([data-theme='dark']) .primary:hover,
+:global([data-theme='dark']) .primary:active {
+  border-color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .secondary {
+  background-color: var(--neutral-default-color, #ffffff);
+  color: var(--neutral-secondary-color, #2c2c2e);
+}
+
+:global([data-theme='dark']) .secondary:hover,
+:global([data-theme='dark']) .secondary:active {
+  background-color: var(--neutral-grey-color, #d8e2ec);
+}
+
+:global([data-theme='dark']) .tertiary,
+:global([data-theme='dark']) .search {
+  color: var(--neutral-default-color, #ffffff);
+  border-bottom-color: var(--line-color-white, rgba(255, 255, 255, 0.4));
+}
+
+:global([data-theme='dark']) .tertiary:hover,
+:global([data-theme='dark']) .search:hover {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .tertiary:active,
+:global([data-theme='dark']) .search:active {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .tertiary svg [fill='#2C2C2E'] {
+  fill: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .search svg [stroke='#2C2C2E'] {
+  stroke: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .back svg [stroke='#2C2C2E'] {
+  stroke: var(--neutral-default-color, #ffffff);
+}

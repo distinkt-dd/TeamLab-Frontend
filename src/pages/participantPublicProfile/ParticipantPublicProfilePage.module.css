@@ -608,3 +608,43 @@
     min-height: 240px;
   }
 }
+
+/* Тёмная тема (макет «Профиль глазами команды») */
+:global([data-theme='dark']) .aboutCard,
+:global([data-theme='dark']) .summaryCard,
+:global([data-theme='dark']) .workCard,
+:global([data-theme='dark']) .emptySection,
+:global([data-theme='dark']) .state {
+  background: var(--gradient-night);
+}
+
+:global([data-theme='dark']) .summaryCard,
+:global([data-theme='dark']) .membershipBlock p,
+:global([data-theme='dark']) .contactsPlaceholder,
+:global([data-theme='dark']) .projectSelect,
+:global([data-theme='dark']) .workLink {
+  color: var(--text-primary-color);
+}
+
+:global([data-theme='dark']) .username,
+:global([data-theme='dark']) .contacts p,
+:global([data-theme='dark']) .inviteBlock p,
+:global([data-theme='dark']) .inviteHint,
+:global([data-theme='dark']) .invitationStatus,
+:global([data-theme='dark']) .emptyLevel,
+:global([data-theme='dark']) .workLabel {
+  color: rgba(247, 242, 244, 0.6);
+}
+
+:global([data-theme='dark']) .profileTags span {
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .showAllFaded {
+  background: linear-gradient(
+    180deg,
+    rgba(44, 44, 46, 0) 0%,
+    rgba(41, 36, 50, 0.53) 27.88%,
+    var(--night-page-color) 90.87%
+  );
+}

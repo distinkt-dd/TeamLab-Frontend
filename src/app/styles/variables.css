@@ -1,6 +1,13 @@
 :root {
+  color-scheme: light;
+
   --font-family-accent: 'Gropled', sans-serif;
   --font-family-base: 'Inter', sans-serif;
+
+  /* Фон страницы (полотна приложения): один токен на все страницы */
+  --page-background: #ffffff;
+  --background-body: var(--page-background);
+  --text-primary-color: var(--neutral-secondary-color);
 
   --line-color: rgba(44, 44, 46, 0.4);
   --line-color-white: rgba(255, 255, 255, 0.4);
@@ -34,6 +41,28 @@
   --gradient-night: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.4) 0%,
+    rgba(161, 150, 197, 0.08) 100%
+  );
+}
+
+/* Тёмная тема: значения из макета web_night */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --night-page-color: #271d35;
+  --page-background: var(--night-surface-color);
+  --text-primary-color: #f7f2f4;
+  --line-color: rgba(255, 255, 255, 0.4);
+
+  /* Поверхности тёмной темы: шапка и подвал, карточки, текст */
+  --night-surface-color: #0e111e;
+  --night-card-color: #1f212b;
+  --night-sky-color: #0a0d29;
+  --night-accent-violet-color: #b2a9ff;
+
+  --gradient-night: linear-gradient(
+    180deg,
+    rgba(87, 71, 107, 0.4) 0%,
     rgba(161, 150, 197, 0.08) 100%
   );
 }

@@ -7,6 +7,7 @@
 }
 
 .themeSwitcherCheckbox {
+  position: absolute;
   opacity: 0;
   width: 0;
   height: 0;
@@ -18,7 +19,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: transparent;
+  background-color: var(--line-color-white, rgba(255, 255, 255, 0.4));
   border-radius: 20px;
   border: 2px solid var(--accent-purple-color);
   transition: border-color 0.15s ease;
@@ -50,11 +51,28 @@
     background-color 0.15s ease;
 }
 
-.themeSwitcherCheckbox:checked + .themeSwitcherSlider {
-  border-color: var(--accent-orange-color);
-}
-
 .themeSwitcherCheckbox:checked + .themeSwitcherSlider::before {
   transform: translateX(44px);
-  background-color: var(--accent-orange-color);
+}
+
+.themeSwitcherCheckbox:focus-visible + .themeSwitcherSlider {
+  outline: 2px solid var(--accent-orange-color);
+  outline-offset: 2px;
+}
+
+.icon path {
+  transition: fill 0.15s ease;
+}
+
+.moonIcon path,
+.brightnessIcon path {
+  fill: var(--neutral-secondary-color, #2c2c2e);
+}
+
+.themeSwitcherCheckbox:not(:checked) + .themeSwitcherSlider .moonIcon path {
+  fill: var(--neutral-default-color, #ffffff);
+}
+
+.themeSwitcherCheckbox:checked + .themeSwitcherSlider .brightnessIcon path {
+  fill: var(--neutral-default-color, #ffffff);
 }

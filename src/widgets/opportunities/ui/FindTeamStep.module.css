@@ -25,3 +25,24 @@
   letter-spacing: -0.4px;
   white-space: pre-line;
 }
+
+/* Тёмная тема (макет web_night): у каждого шага свой акцентный цвет заголовка */
+:global([data-theme='dark']) .card {
+  background-color: var(--night-card-color);
+}
+
+:global([data-theme='dark']) .text {
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .card[data-step='1'] .title {
+  color: var(--accent-blue-color);
+}
+
+:global([data-theme='dark']) .card[data-step='2'] .title {
+  color: var(--accent-orange-color);
+}
+
+:global([data-theme='dark']) .card[data-step='3'] .title {
+  color: var(--night-accent-violet-color);
+}

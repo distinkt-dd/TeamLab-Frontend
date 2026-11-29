@@ -278,6 +278,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
           ref={ref}
           className={[
             styles.trigger,
+            isTagSelect ? styles.tagTrigger : '',
             hasValue ? styles.hasValue : styles.placeholder,
             className,
           ]

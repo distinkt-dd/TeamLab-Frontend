@@ -4,7 +4,6 @@
   isolation: isolate;
   overflow-x: clip;
   padding: 62px 0 0;
-  background-color: var(--neutral-default-color);
 }
 
 .container {
@@ -536,7 +535,11 @@
 
 .tasksList {
   width: 816px;
-  margin-top: 115px;
+  margin-top: 59px;
+}
+
+.tasksList .blockTitle {
+  margin-bottom: 24px;
 }
 
 .tasksList .lineList {
@@ -553,10 +556,29 @@
 }
 
 .skillsSection {
+  position: relative;
+  isolation: isolate;
   margin-top: 112px;
 }
 
+.skillsDecoration {
+  position: absolute;
+  top: -166px;
+  right: -170px;
+  width: 425px;
+  height: 425px;
+  pointer-events: none;
+}
+
+.skillsDecoration img {
+  width: 425px;
+  height: 425px;
+  object-fit: contain;
+}
+
 .skillsHeading {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 71px;
@@ -603,6 +625,8 @@
 }
 
 .skillRequirements {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -816,6 +840,10 @@
 
   .skillsHeading .blockTitle {
     flex-basis: auto;
+  }
+
+  .skillsDecoration {
+    display: none;
   }
 
   .skillTags,
@@ -1123,4 +1151,75 @@
     width: 100%;
     min-width: 0;
   }
+}
+
+:global([data-theme='dark']) .title,
+:global([data-theme='dark']) .published,
+:global([data-theme='dark']) .sectionSubtitle,
+:global([data-theme='dark']) .copy,
+:global([data-theme='dark']) .searchTitle,
+:global([data-theme='dark']) .roleListButton,
+:global([data-theme='dark']) .matchingRoleLabel,
+:global([data-theme='dark']) .skillTags .skillTag,
+:global([data-theme='dark']) .favoriteButton,
+:global([data-theme='dark']) .leaveMembershipButton {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .searchCard,
+:global([data-theme='dark']) .skillsHeading,
+:global([data-theme='dark']) .benefitsCard,
+:global([data-theme='dark']) .roleTab {
+  background: var(--gradient-night);
+}
+
+:global([data-theme='dark']) .roleTab {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .roleTabActive {
+  background: var(--gradient-day);
+  color: var(--neutral-secondary-color, #2c2c2e);
+}
+
+:global([data-theme='dark']) .roleListButton,
+:global([data-theme='dark']) .leaveMembershipButton {
+  border-bottom-color: var(--line-color-white, rgba(255, 255, 255, 0.4));
+}
+
+:global([data-theme='dark']) .applyButton,
+:global([data-theme='dark']) .rejectInvitationButton {
+  border-color: var(--line-color-white, rgba(255, 255, 255, 0.4));
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .roleListButton:hover,
+:global([data-theme='dark']) .roleListButtonActive,
+:global([data-theme='dark']) .applyButton:hover:not(:disabled),
+:global([data-theme='dark']) .rejectInvitationButton:hover:not(:disabled),
+:global([data-theme='dark']) .leaveMembershipButton:hover:not(:disabled) {
+  color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .applyButton:hover:not(:disabled),
+:global([data-theme='dark']) .rejectInvitationButton:hover:not(:disabled),
+:global([data-theme='dark']) .leaveMembershipButton:hover:not(:disabled) {
+  border-color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .acceptInvitationButton {
+  border-color: var(--neutral-default-color, #ffffff);
+  color: var(--neutral-secondary-color, #2c2c2e);
+  background: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .acceptInvitationButton:hover:not(:disabled) {
+  border-color: var(--night-accent-violet-color);
+  color: var(--night-accent-violet-color);
+  background: transparent;
+}
+
+:global([data-theme='dark']) .matchingRoleHint,
+:global([data-theme='dark']) .emptyText {
+  color: var(--night-accent-violet-color);
 }

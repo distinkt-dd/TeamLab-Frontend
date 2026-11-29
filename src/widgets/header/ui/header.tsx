@@ -3,6 +3,7 @@ import { SkillService } from '@entities/skill';
 import { SpecializationService } from '@entities/specialization';
 import { Icon } from '@shared/icons';
 import { selectAuthUser, selectIsAuthenticated } from '@features/auth';
+import { useTheme } from '@features/theme';
 import { Search, Toggler, type SearchCatalog } from '@shared/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
@@ -34,9 +35,8 @@ const popularSearches = [
 ];
 
 export const Header: React.FC = () => {
-  //TODO: доработать при готовности логики переключения темы
-  // и хранения состояния выбраной
-  const [isLiteTheme, setIsLiteTheme] = useState(true);
+  const { theme, setTheme } = useTheme();
+  const isLiteTheme = theme === 'light';
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [explicitSearchCatalog, setExplicitSearchCatalog] =
     useState<SearchCatalog | null>(null);
@@ -100,8 +100,7 @@ export const Header: React.FC = () => {
     const [pathname, hash] = path.split('#');
 
     return (
-      location.pathname === pathname &&
-      (!hash || location.hash === `#${hash}`)
+      location.pathname === pathname && (!hash || location.hash === `#${hash}`)
     );
   };
 
@@ -171,7 +170,7 @@ export const Header: React.FC = () => {
             <Toggler
               type="theme"
               checked={isLiteTheme}
-              onChange={setIsLiteTheme}
+              onChange={(isLight) => setTheme(isLight ? 'light' : 'dark')}
             />
           </div>
           <div className={styles.mobileMenu} ref={mobileMenuRef}>
@@ -211,7 +210,7 @@ export const Header: React.FC = () => {
                   <Toggler
                     type="theme"
                     checked={isLiteTheme}
-                    onChange={setIsLiteTheme}
+                    onChange={(isLight) => setTheme(isLight ? 'light' : 'dark')}
                   />
                 </div>
               </div>

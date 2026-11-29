@@ -121,3 +121,17 @@
     width: 100%;
   }
 }
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .section {
+  background-color: var(--night-sky-color);
+  background-image: url('../assets/hero-bg-dark.png');
+}
+
+:global([data-theme='dark']) .left::before {
+  background: linear-gradient(
+    4.42deg,
+    rgba(21, 16, 37, 0.6) 33.74%,
+    rgba(122, 146, 186, 0) 103.91%
+  );
+}

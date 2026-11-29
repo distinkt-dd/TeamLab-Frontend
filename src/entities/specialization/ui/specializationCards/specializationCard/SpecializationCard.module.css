@@ -32,3 +32,8 @@
     font-size: 20px;
   }
 }
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .card {
+  background: var(--gradient-night);
+}

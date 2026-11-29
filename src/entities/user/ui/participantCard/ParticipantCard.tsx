@@ -1,4 +1,5 @@
 import { EmploymentTypeMapped, UserLevelMapped } from '@entities/user/mapped';
+import type { ProjectTagColor } from '@entities/project';
 import { type UserPublic } from '@entities/user/types';
 import { Button, Tag } from '@shared/ui';
 import { Link, useNavigate } from 'react-router-dom';
@@ -6,11 +7,12 @@ import styles from './ParticipantCard.module.css';
 
 type ParticipantProps = {
   user: UserPublic;
+  skillColors?: ReadonlyMap<number, ProjectTagColor>;
 };
 
 const MAX_VISIBLE_SKILLS = 8;
 
-export const ParticipantCard = ({ user }: ParticipantProps) => {
+export const ParticipantCard = ({ user, skillColors }: ParticipantProps) => {
   const navigate = useNavigate();
   const hasProfileId = Number.isInteger(user.id) && user.id > 0;
   const displayName = user.display_name?.trim();
@@ -94,7 +96,13 @@ export const ParticipantCard = ({ user }: ParticipantProps) => {
       </div>
       <div className={styles.skillsBlock}>
         {visibleSkills.map((skill) => (
-          <Tag key={skill.id}>{skill.name}</Tag>
+          <Tag
+            key={skill.id}
+            className={styles.tag}
+            bgColor={skillColors?.get(skill.skill_id) ?? 'neutral'}
+          >
+            {skill.name}
+          </Tag>
         ))}
         {hiddenSkillsCount > 0 && moreSkills}
       </div>

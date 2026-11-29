@@ -30,3 +30,20 @@
   border-color: var(--neutral-secondary-color);
   opacity: 1;
 }
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .step {
+  color: var(--line-color-white);
+  border-color: var(--line-color-white);
+  opacity: 1;
+}
+
+:global([data-theme='dark']) .current {
+  color: var(--neutral-default-color);
+  border-color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .item svg [fill='#2C2C2E'] {
+  fill: var(--line-color-white);
+  fill-opacity: 1;
+}

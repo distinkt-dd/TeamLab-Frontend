@@ -1,3 +1,4 @@
+import { ThemeProvider } from '@features/theme';
 import {
   EditProfilePage,
   EditProjectPage,
@@ -24,33 +25,35 @@ import './styles/index.css';
 
 export function App() {
   return (
-    <Routes>
-      <Route path="/" element={<MainLayout />}>
-        {/* Публичные маршруты */}
-        <Route index element={<MainPage />} />
-        <Route path="policy" element={<PolicyPage />} />
-        <Route path="terms" element={<TermsPage />} />
-        <Route path="projects" element={<ProjectsPage />} />
-        <Route path="login" element={<LoginPage />} />
-        <Route path="register" element={<RegisterPage />} />
-        <Route path="participants" element={<ParticipantsPage />} />
-        <Route
-          path="participants/:id"
-          element={<ParticipantPublicProfilePage />}
-        />
-        <Route path="projects/:id" element={<ProjectCardPage />} />
-        <Route path="*" element={<ErrorPage />} />
-        <Route path="questions" element={<QuestionsPage />} />
-        {/* Защищённые маршруты */}
-        <Route element={<ProtectedRoute />}>
-          <Route path="my-profile" element={<MyProfileRoute />} />
-          <Route path="edit-profile" element={<EditProfilePage />} />
-          <Route path="edit-project" element={<EditProjectPage />} />
-          <Route path="edit-project/:id" element={<EditProjectPage />} />
-          <Route path="requests" element={<RequestsPage />} />
-          <Route path="favorites" element={<FavoritesPage />} />
+    <ThemeProvider>
+      <Routes>
+        <Route path="/" element={<MainLayout />}>
+          {/* Публичные маршруты */}
+          <Route index element={<MainPage />} />
+          <Route path="policy" element={<PolicyPage />} />
+          <Route path="terms" element={<TermsPage />} />
+          <Route path="projects" element={<ProjectsPage />} />
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+          <Route path="participants" element={<ParticipantsPage />} />
+          <Route
+            path="participants/:id"
+            element={<ParticipantPublicProfilePage />}
+          />
+          <Route path="projects/:id" element={<ProjectCardPage />} />
+          <Route path="*" element={<ErrorPage />} />
+          <Route path="questions" element={<QuestionsPage />} />
+          {/* Защищённые маршруты */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="my-profile" element={<MyProfileRoute />} />
+            <Route path="edit-profile" element={<EditProfilePage />} />
+            <Route path="edit-project" element={<EditProjectPage />} />
+            <Route path="edit-project/:id" element={<EditProjectPage />} />
+            <Route path="requests" element={<RequestsPage />} />
+            <Route path="favorites" element={<FavoritesPage />} />
+          </Route>
         </Route>
-      </Route>
-    </Routes>
+      </Routes>
+    </ThemeProvider>
   );
 }

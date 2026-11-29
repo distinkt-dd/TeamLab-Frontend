@@ -36,6 +36,14 @@
   outline-offset: 4px;
 }
 
+/* Логотипы тем отличаются размером (73×35 и 115×56) — вписываем оба в контейнер */
+.logoWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
+}
+
 .nav {
   width: 453px;
 }
@@ -361,4 +369,33 @@
   font-size: 12px;
   font-weight: 700;
   line-height: 1;
+}
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .header {
+  color: var(--neutral-default-color, #ffffff);
+  background-color: var(--night-surface-color);
+}
+
+/* Иконки шапки нарисованы тёмными — на тёмном фоне делаем их светлыми */
+:global([data-theme='dark']) .header svg [stroke='#2C2C2E'] {
+  stroke: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .header svg [fill='#2C2C2E'] {
+  fill: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .actionIcons {
+  border-bottom-color: var(--line-color-white, rgba(255, 255, 255, 0.4));
+}
+
+:global([data-theme='dark']) .mobilePanel {
+  background: var(--night-surface-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+:global([data-theme='dark']) .mobilePanel .dropdown {
+  background-color: var(--night-surface-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }

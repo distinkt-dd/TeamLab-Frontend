@@ -244,3 +244,36 @@
     width: 70px;
   }
 }
+
+/* Тёмная тема (макет web_night): в шапке поиск раскрывается поверх тёмного фона */
+:global([data-theme='dark']) .overlay {
+  color: var(--text-primary-color);
+}
+
+:global([data-theme='dark']) .overlay .searchWrapper {
+  background-color: var(--night-card-color);
+}
+
+:global([data-theme='dark']) .overlay .dropdown {
+  border-color: var(--line-color-white, rgba(255, 255, 255, 0.4));
+  background: var(--gradient-night);
+}
+
+:global([data-theme='dark']) .overlay .dropdownItem:hover,
+:global([data-theme='dark']) .overlay .dropdownItem:focus-visible,
+:global([data-theme='dark']) .overlay .highlighted {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+:global([data-theme='dark']) .overlay .catalogSwitch {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+:global([data-theme='dark']) .overlay .catalogButtonActive {
+  background-color: var(--night-surface-color);
+  color: var(--text-primary-color);
+}
+
+:global([data-theme='dark']) .overlay .suggestionItem {
+  background: rgba(255, 255, 255, 0.12);
+}

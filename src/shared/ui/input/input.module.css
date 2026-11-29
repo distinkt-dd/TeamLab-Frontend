@@ -66,7 +66,6 @@
   transition: all 0.3s ease;
 }
 
-/* Анимация label при фокусе, заполненном поле или наличии плейсхолдера */
 .withValue ~ .label,
 .input:focus ~ .label,
 .withPlaceholder ~ .label {
@@ -124,4 +123,36 @@
   line-height: 150%;
   margin-top: 8px;
   letter-spacing: 0.4px;
+}
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .input {
+  color: var(--neutral-default-color, rgba(255, 255, 255, 1));
+}
+
+:global([data-theme='dark']) .input:-webkit-autofill {
+  -webkit-text-fill-color: var(
+    --neutral-default-color,
+    rgba(255, 255, 255, 1)
+  ) !important;
+}
+
+:global([data-theme='dark']) .input.withValue {
+  border-color: var(--line-color-white, rgba(255, 255, 255, 0.4));
+}
+
+:global([data-theme='dark']) .input.withError {
+  border-color: var(--accent-red-color, rgba(251, 76, 71, 1));
+}
+
+:global([data-theme='dark']) .input:focus {
+  border-color: var(--accent-orange-color, rgba(252, 175, 108, 1));
+}
+
+:global([data-theme='dark']) .rightIcon svg [stroke='#2C2C2E'] {
+  stroke: var(--line-color-white, rgba(255, 255, 255, 0.4));
+}
+
+:global([data-theme='dark']) .rightIcon svg line {
+  stroke: var(--neutral-default-color, rgba(255, 255, 255, 1));
 }

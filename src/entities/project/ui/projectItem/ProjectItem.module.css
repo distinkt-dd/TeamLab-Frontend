@@ -255,3 +255,23 @@
     width: 100%;
   }
 }
+
+/* Тёмная тема (макеты web_night) */
+:global([data-theme='dark']) .item {
+  background: var(--gradient-night);
+  backdrop-filter: blur(15px);
+}
+
+:global([data-theme='dark']) .name,
+:global([data-theme='dark']) .teamTitle,
+:global([data-theme='dark']) .memberParticipants {
+  color: var(--text-primary-color);
+}
+
+:global([data-theme='dark']) .memberVacancy {
+  color: rgba(247, 242, 244, 0.6);
+}
+
+:global([data-theme='dark']) .tag {
+  color: var(--neutral-default-color);
+}

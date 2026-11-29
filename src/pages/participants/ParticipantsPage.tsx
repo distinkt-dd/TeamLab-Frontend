@@ -33,14 +33,14 @@ export const ParticipantsPage: React.FC = () => {
     fieldOptions,
     specializationOptions,
     skillOptions,
+    skillColors,
     isPending: areOptionsPending,
     isError: areOptionsError,
   } = useCatalogFilterOptions(api);
   const requestFilters = {
     account_type: 'participant' as const,
     field_ids: appliedFilters.fieldIds.join(',') || undefined,
-    specialization_ids:
-      appliedFilters.specializationIds.join(',') || undefined,
+    specialization_ids: appliedFilters.specializationIds.join(',') || undefined,
     skill_ids: appliedFilters.skillIds.join(',') || undefined,
     search: passthroughParams.search,
     ordering: passthroughParams.ordering,
@@ -152,9 +152,7 @@ export const ParticipantsPage: React.FC = () => {
               Не удалось загрузить справочники фильтров.
             </p>
           )}
-          {isPending && (
-            <p className={styles.state}>Загружаем участников...</p>
-          )}
+          {isPending && <p className={styles.state}>Загружаем участников...</p>}
           {isError && (
             <p className={styles.state} role="alert">
               Не удалось загрузить участников. Попробуйте обновить страницу.
@@ -164,7 +162,7 @@ export const ParticipantsPage: React.FC = () => {
             <p className={styles.state}>Участников пока нет.</p>
           )}
           {!isPending && !isError && participants.length > 0 && (
-            <ParticipantsList users={participants} />
+            <ParticipantsList users={participants} skillColors={skillColors} />
           )}
           {!isPending && !isError && hasNextPage && (
             <Button

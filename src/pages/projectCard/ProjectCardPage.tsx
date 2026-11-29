@@ -26,6 +26,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import tasksDecoration from './assets/Orange Notepad Dark Void-no-bg-preview (carve.photos) 1.png';
 import benefitsDecoration from './assets/Red Fur Oblique View-no-bg-preview (carve.photos) 1.png';
 import searchDecoration from './assets/Vibrant Gradient Cloud-no-bg-preview (carve.photos) 1.png';
+import skillsDecoration from './assets/b346c66414e9ce3acd2101f8a7a6d8fc88754ecc.png';
 import styles from './ProjectCardPage.module.css';
 
 interface CtaState {
@@ -734,7 +735,7 @@ export const ProjectCardPage: React.FC = () => {
                     <img src={tasksDecoration} alt="" />
                   </div>
                   <div className={styles.tasksList}>
-                    <h2 className={styles.visuallyHidden}>Задачи</h2>
+                    <h2 className={styles.blockTitle}>Задачи</h2>
                     {selectedRole.tasks.length > 0 ? (
                       <ul className={styles.lineList}>
                         {selectedRole.tasks.map((task, index) => (
@@ -748,6 +749,9 @@ export const ProjectCardPage: React.FC = () => {
                 </section>
 
                 <section className={styles.skillsSection}>
+                  <div className={styles.skillsDecoration} aria-hidden="true">
+                    <img src={skillsDecoration} alt="" />
+                  </div>
                   <div className={styles.skillsHeading}>
                     <h2 className={styles.blockTitle}>Ключевые навыки</h2>
                     <div className={styles.skillTags}>
