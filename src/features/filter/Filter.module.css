@@ -78,3 +78,23 @@
     width: 100%;
   }
 }
+
+/* Тёмная тема (макет «Все проекты») */
+:global([data-theme='dark']) .badge {
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding-inline: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .resetButton {
+  align-self: center;
+  padding-inline: 4px;
+  border-top: 1px solid var(--line-color-white, rgba(255, 255, 255, 0.4));
+  color: var(--line-color-white, rgba(255, 255, 255, 0.4));
+  text-decoration: none;
+}

@@ -7,7 +7,6 @@ import {
 } from '@entities/user';
 import type { RegisterFormData } from '@entities/user';
 import { useState } from 'react';
-import bottomImg from './assets/bottom.png';
 import { Button } from '@shared/ui';
 import { useNavigate } from 'react-router-dom';
 import { getRegisterErrorMessage, useRegisterMutation } from '@features/auth';
@@ -51,6 +50,7 @@ export const RegisterPage: React.FC = () => {
 
   return (
     <main className={styles.main}>
+      <div className={styles.decorations} aria-hidden="true" />
       <div className={styles.container}>
         <Button variant="back" onClick={handleBack}>
           Назад
@@ -83,7 +83,6 @@ export const RegisterPage: React.FC = () => {
           />
         )}
       </form>
-      <img src={bottomImg} aria-hidden="true" className={styles.img} />
     </main>
   );
 };

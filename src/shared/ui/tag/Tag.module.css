@@ -62,3 +62,29 @@
 .white {
   color: var(--neutral-default-color);
 }
+
+/* Тёмная тема (макет «Все проекты»): плашки в панели фильтров */
+:global([data-theme='dark']) .selectVariant {
+  padding: 2px 8px;
+  border: 1px solid var(--neutral-default-color, #ffffff);
+  color: var(--neutral-default-color, #ffffff);
+  font-size: 16px;
+  line-height: 150%;
+}
+
+:global([data-theme='dark']) .selectVariant.neutral {
+  background-color: transparent;
+}
+
+:global([data-theme='dark']) .neutral {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+:global([data-theme='dark']) .selectVariant .icon {
+  width: 24px;
+  height: 24px;
+}
+
+:global([data-theme='dark']) .selectVariant svg [stroke='#2C2C2E'] {
+  stroke: var(--neutral-default-color, #ffffff);
+}

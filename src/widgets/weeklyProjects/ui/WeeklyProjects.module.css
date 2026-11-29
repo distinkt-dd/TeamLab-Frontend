@@ -69,3 +69,12 @@
     width: 100%;
   }
 }
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .section {
+  background: linear-gradient(
+    180deg,
+    var(--night-sky-color) 0%,
+    var(--accent-purple-color) 100%
+  );
+}

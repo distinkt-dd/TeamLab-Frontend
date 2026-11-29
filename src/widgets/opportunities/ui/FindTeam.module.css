@@ -92,3 +92,13 @@
     width: 100%;
   }
 }
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .findTeam {
+  background: linear-gradient(
+    180deg,
+    rgba(87, 71, 107, 0.08) 0%,
+    rgba(161, 150, 197, 0) 100%
+  );
+  backdrop-filter: blur(15px);
+}

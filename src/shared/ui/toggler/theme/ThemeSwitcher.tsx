@@ -22,24 +22,21 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
         checked={checked}
         onChange={handleChange}
         className={styles.themeSwitcherCheckbox}
+        aria-label={checked ? 'Включить тёмную тему' : 'Включить светлую тему'}
       />
       <span className={styles.themeSwitcherSlider}>
-        <div className={styles.iconContainer}>
+        <span className={styles.iconContainer}>
           <Icon
             name="moon"
             size={24}
-            color={
-              checked
-                ? 'var(--neutral-secondary-color)'
-                : 'var(--neutral-default-color)'
-            }
+            className={`${styles.icon} ${styles.moonIcon}`}
           />
           <Icon
             name="fullBrightness"
             size={24}
-            color={checked ? '#000000' : 'var(--neutral-secondary-color)'}
+            className={`${styles.icon} ${styles.brightnessIcon}`}
           />
-        </div>
+        </span>
       </span>
     </label>
   );

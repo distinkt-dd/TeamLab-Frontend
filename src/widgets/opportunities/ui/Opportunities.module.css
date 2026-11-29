@@ -69,3 +69,16 @@
     display: none;
   }
 }
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .section::before {
+  background: linear-gradient(
+    180deg,
+    var(--accent-purple-color) 0%,
+    var(--night-surface-color) 18%
+  );
+}
+
+:global([data-theme='dark']) .img {
+  display: none;
+}

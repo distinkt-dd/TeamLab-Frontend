@@ -83,7 +83,8 @@
 
 .teamCard {
   position: absolute;
-  left: 0;
+  right: 0;
+  left: auto;
   bottom: 300px;
   background-color: var(--accent-purple-color);
   padding: 32px 20px;
@@ -91,7 +92,8 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  min-width: 300px;
+  min-width: min(300px, calc(100vw - 40px));
+  max-width: min(320px, calc(100vw - 40px));
 }
 
 .roleTitle {
@@ -191,9 +193,12 @@
   }
 
   .teamCard {
-    right: auto;
-    left: 0;
-    min-width: min(300px, calc(100vw - 40px));
+    position: static;
+    flex: 0 0 100%;
+    min-width: 0;
+    max-width: none;
+    background-color: rgba(39, 29, 53, 0.35);
+    color: var(--neutral-default-color);
   }
 }
 
@@ -201,4 +206,17 @@
   .navSection {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .footer {
+  background-color: var(--night-surface-color);
+}
+
+:global([data-theme='dark']) .teamCard {
+  background-color: var(--night-card-color);
+}
+
+:global([data-theme='dark']) .footer svg [fill='#2C2C2E'] {
+  fill: var(--neutral-default-color);
 }

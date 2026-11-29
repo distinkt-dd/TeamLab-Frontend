@@ -24,9 +24,6 @@
   justify-content: center;
   align-items: flex-start;
   gap: 20px;
-
-  /* По макету колонка с логотипом и именем занимает 490px и не сжимается:
-     ширину строки навыков определяет оставшееся место. */
   flex: 0 0 490px;
   max-width: 100%;
 }
@@ -90,7 +87,6 @@
   max-width: 100%;
 }
 
-/* Подпись «еще N» — плашка без фона, как в макете (Frame 76). */
 .moreSkills {
   padding: 6px 12px;
   border-radius: 20px;
@@ -121,7 +117,6 @@
     flex: 1 1 320px;
   }
 
-  /* На узких экранах блок навыков уходит на отдельную строку. */
   .skillsBlock {
     order: 3;
     flex: 1 1 100%;
@@ -169,4 +164,17 @@
     max-width: none;
     width: 100%;
   }
+}
+
+/* Тёмная тема (макет «Все участники») */
+:global([data-theme='dark']) .card {
+  background: var(--gradient-night);
+}
+
+:global([data-theme='dark']) .moreSkills {
+  color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .tag {
+  color: var(--neutral-default-color);
 }

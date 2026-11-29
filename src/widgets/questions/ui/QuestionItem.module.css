@@ -73,3 +73,16 @@
     font-size: 16px;
   }
 }
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .item {
+  background: linear-gradient(
+    90deg,
+    rgba(70, 55, 73, 0.4) 0%,
+    rgba(70, 55, 73, 0.08) 100%
+  );
+}
+
+:global([data-theme='dark']) .item svg [stroke='#2C2C2E'] {
+  stroke: var(--neutral-default-color);
+}

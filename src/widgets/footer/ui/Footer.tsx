@@ -69,32 +69,12 @@ export const Footer: React.FC = () => {
         </div>
 
         <nav className={styles.navSection}>
-          <List
-            title="Специалистам"
-            items={visibleFooterData.forSpecialists}
-          />
-          <List
-            title="Организаторам"
-            items={visibleFooterData.forOrganizers}
-          />
+          <List title="Специалистам" items={visibleFooterData.forSpecialists} />
+          <List title="Организаторам" items={visibleFooterData.forOrganizers} />
           <List title="Система" items={visibleFooterData.system} />
         </nav>
 
         <div className={styles.extraSection}>
-          {isTeamVisible && (
-            <div className={styles.teamCard}>
-              {teamMembers.map((group) => (
-                <div key={group.role} className={styles.memberGroup}>
-                  <p className={styles.roleTitle}>{group.role}</p>
-                  <div className={styles.namesList}>
-                    {group.names.map((name) => (
-                      <span key={name}>{name} </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
           <button
             className={styles.teamButton}
             onClick={() => setIsTeamVisible(!isTeamVisible)}
@@ -120,6 +100,20 @@ export const Footer: React.FC = () => {
               <span>@teamlab_project</span>
             </a>
           </div>
+          {isTeamVisible && (
+            <div className={styles.teamCard}>
+              {teamMembers.map((group) => (
+                <div key={group.role} className={styles.memberGroup}>
+                  <p className={styles.roleTitle}>{group.role}</p>
+                  <div className={styles.namesList}>
+                    {group.names.map((name) => (
+                      <span key={name}>{name} </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </footer>

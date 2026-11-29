@@ -49,3 +49,8 @@
   font-size: 24px;
   letter-spacing: 0.5px;
 }
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .pseudoRadio {
+  background-color: var(--line-color-white);
+}

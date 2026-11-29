@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { getServices } from '@app';
 import { ProjectService, toProjectCardItems } from '@entities/project';
+import { useSpecializationColors } from '@features/filter';
 import { ProjectsList } from '@widgets/projectsList';
 import styles from './WeeklyProjects.module.css';
 import { Button } from '@shared/ui';
@@ -11,13 +12,14 @@ export const WeeklyProjects: React.FC = () => {
   const navigate = useNavigate();
   const { api } = getServices();
   const projectService = useMemo(() => new ProjectService(api), [api]);
+  const { specializationColors } = useSpecializationColors(api);
   const { data, isPending, isError } = useQuery({
     queryKey: ['projects', 'featured'],
     queryFn: () => projectService.getFeaturedProjects(),
   });
   const projects = useMemo(
-    () => toProjectCardItems(data?.results ?? []),
-    [data]
+    () => toProjectCardItems(data?.results ?? [], specializationColors),
+    [data, specializationColors]
   );
 
   return (
