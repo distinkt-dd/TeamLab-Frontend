@@ -138,3 +138,29 @@
     font-size: 18px;
   }
 }
+
+/* Тёмная тема (фон — как в личном кабинете участника, макета нет) */
+:global([data-theme='dark']) .container {
+  /* полотно не короче свечения, иначе оно налезает на подвал
+     и растягивает страницу пустотой под ним */
+  min-height: calc(100vw * 27 / 37 + 36px);
+}
+
+:global([data-theme='dark']) .container::before {
+  top: 36px;
+  bottom: auto;
+  height: auto;
+  /* слой совпадает с картинкой (1184x864), иначе наложение из макета
+     красит фон страницы ниже ассета и на стыке видна полоса */
+  aspect-ratio: 37 / 27;
+  background-image:
+    linear-gradient(0deg, rgba(34, 42, 74, 0.4), rgba(34, 42, 74, 0.4)),
+    url('../myProfileParticipant/assets/704e1afa5bbdc3db8e897ab1e0500a39408a04ac.png');
+  background-position: center top;
+  background-size: 100% 100%;
+}
+
+:global([data-theme='dark']) .state {
+  background: var(--gradient-night);
+  color: var(--text-primary-color);
+}

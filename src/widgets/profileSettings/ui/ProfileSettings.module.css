@@ -5,11 +5,13 @@
 }
 
 .optionBlock {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 52px;
   backdrop-filter: blur(30px);
-  padding: 40px 0 40px 40px;
+  padding: 40px 20px 40px 20px;
   border-radius: 20px;
 }
 
@@ -123,6 +125,11 @@ a.waitingTitle:focus-visible {
   outline: 1px solid var(--accent-orange-color);
 }
 
+.optionRow [role='listbox'] {
+  left: auto;
+  right: 0;
+}
+
 .optionError {
   color: var(--accent-red-color);
 }
@@ -155,4 +162,23 @@ a.waitingTitle:focus-visible {
   .waitingContent {
     padding-bottom: 0;
   }
+}
+
+/* Тёмная тема (макет «Личный кабинет» участника) */
+:global([data-theme='dark']) .optionBlock,
+:global([data-theme='dark']) .waitingBlock {
+  background: var(--gradient-night);
+  backdrop-filter: blur(15px);
+}
+
+:global([data-theme='dark']) .passwordEdit {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .waitingTag {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) a.waitingTitle:hover {
+  color: var(--night-accent-violet-color, #b2a9ff);
 }

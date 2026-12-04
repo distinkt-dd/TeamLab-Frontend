@@ -105,3 +105,43 @@
   background: var(--neutral-secondary-color);
   color: var(--neutral-default-color);
 }
+
+:global([data-theme='dark']) .selectedField,
+:global([data-theme='dark']) .availableField {
+  background: var(--gradient-night);
+}
+
+:global([data-theme='dark']) .selectedField {
+  border-color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .selectedEmpty,
+:global([data-theme='dark']) .availableStatus {
+  color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .recommendationTitle {
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .selectedField .selectedTag {
+  border-color: var(--line-color-white);
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .tagButton:hover .selectedTag {
+  border-color: var(--night-accent-violet-color);
+  color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .availableField .availableTag {
+  border: none;
+  background: var(--gradient-night);
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .tagButton:hover .availableTag,
+:global([data-theme='dark']) .tagButton:focus-visible .availableTag {
+  background: var(--neutral-default-color);
+  color: var(--neutral-secondary-color);
+}

@@ -27,3 +27,18 @@
   flex-direction: column;
   gap: 20px;
 }
+
+/* Тёмная тема (макет «Личный кабинет» участника): свечение под шапкой */
+:global([data-theme='dark']) .container::before {
+  top: 36px;
+  bottom: auto;
+  height: auto;
+  /* слой совпадает с картинкой, иначе наложение из макета
+     красит фон страницы ниже ассета и на этом стыке видна полоса */
+  aspect-ratio: 37 / 27;
+  background-image:
+    linear-gradient(0deg, rgba(34, 42, 74, 0.4), rgba(34, 42, 74, 0.4)),
+    url('../assets/704e1afa5bbdc3db8e897ab1e0500a39408a04ac.png');
+  background-position: center top;
+  background-size: 100% 100%;
+}

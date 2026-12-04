@@ -259,3 +259,70 @@
     width: auto;
   }
 }
+
+:global([data-theme='dark']) .card {
+  border-color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .logoRemove {
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .logoRemove:hover:not(:disabled) {
+  color: var(--night-accent-violet-color);
+  border-bottom-color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .fields input,
+:global([data-theme='dark']) .linkField input {
+  border-color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .fields input::placeholder,
+:global([data-theme='dark']) .linkField input::placeholder {
+  color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .technologiesTitle {
+  color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .technologyTag {
+  background: transparent;
+  border-color: var(--line-color-white);
+  color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .tagButton:hover .technologyTag {
+  border-color: var(--night-accent-violet-color);
+  color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .technologyInput {
+  background: transparent;
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .technologyInput::placeholder {
+  color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .technologyAdd {
+  background: transparent;
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .technologyAdd:hover:not(:disabled) {
+  border-color: var(--night-accent-violet-color);
+  color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .addCard,
+:global([data-theme='dark']) .addCard:hover {
+  background: var(--gradient-night);
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .hint {
+  color: var(--night-accent-violet-color);
+}

@@ -7,6 +7,7 @@ import {
   ownerPendingInvitationsQueryKey,
 } from '@entities/user';
 import type { ProjectInvitationCard } from '@entities/project/types';
+import { useSpecializationColors } from '@features/filter';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { toProjectCards } from '../lib/toProjectCards';
@@ -21,6 +22,7 @@ export const useMyProfileOwner = () => {
   const { api } = getServices();
   const userService = useMemo(() => new UserService(api), [api]);
   const projectService = useMemo(() => new ProjectService(api), [api]);
+  const { specializationColors } = useSpecializationColors(api);
 
   // Текущий пользователь с типом owner (GET /users/me/).
   const {
@@ -56,8 +58,8 @@ export const useMyProfileOwner = () => {
   });
 
   const projectCards = useMemo(
-    () => toProjectCards(projects ?? []),
-    [projects]
+    () => toProjectCards(projects ?? [], specializationColors),
+    [projects, specializationColors]
   );
 
   // Входящие заявки остаются источником счётчика отдельной страницы «Заявки».

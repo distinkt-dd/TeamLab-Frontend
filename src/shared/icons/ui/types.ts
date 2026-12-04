@@ -23,6 +23,7 @@ export type IconName =
   | 'leftM'
   | 'leftS'
   | 'like'
+  | 'likeFilled'
   | 'minus'
   | 'moon'
   | 'notifications'

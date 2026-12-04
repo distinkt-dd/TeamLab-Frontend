@@ -62,3 +62,31 @@
   font-size: 24px;
   color: var(--accent-purple-color);
 }
+
+/* Тёмная тема (макет «Личный кабинет» участника) */
+:global([data-theme='dark']) .profileSection {
+  background: var(--gradient-night);
+  backdrop-filter: blur(15px);
+}
+
+:global([data-theme='dark']) .label,
+:global([data-theme='dark']) .value {
+  color: var(--text-primary-color);
+}
+
+/* в макете подписи и значения набраны одним начертанием */
+:global([data-theme='dark']) .label {
+  font-weight: 400;
+}
+
+:global([data-theme='dark']) .tags span {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .iconButton {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .iconButton:hover {
+  color: var(--night-accent-violet-color, #b2a9ff);
+}

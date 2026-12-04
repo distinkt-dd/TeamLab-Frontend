@@ -10,6 +10,15 @@
   flex-shrink: 1;
 }
 
+/* Подпись над полем (labelPosition="top"): статичная, без всплытия. */
+.labelTop {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 150%;
+  color: var(--line-color, rgba(44, 44, 46, 0.4));
+}
+
 .trigger {
   position: relative;
   display: flex;

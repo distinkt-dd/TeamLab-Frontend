@@ -9,6 +9,7 @@ import {
   useOptimisticUserUpdate,
 } from '@entities/user';
 import type { ProfileVisibility } from '@entities/user/types';
+import { useSpecializationColors } from '@features/filter';
 import { toProjectCards } from '../lib/toProjectCards';
 
 // Данные личного кабинета участника: текущий пользователь и его проекты.
@@ -16,6 +17,7 @@ export const useMyProfileParticipant = () => {
   const { api } = getServices();
   const queryClient = useQueryClient();
   const userService = useMemo(() => new UserService(api), [api]);
+  const { specializationColorsByName } = useSpecializationColors(api);
 
   const {
     data: user,
@@ -49,8 +51,9 @@ export const useMyProfileParticipant = () => {
   });
 
   const projectCards = useMemo(
-    () => toProjectCards(myProjects?.memberships ?? []),
-    [myProjects]
+    () =>
+      toProjectCards(myProjects?.memberships ?? [], specializationColorsByName),
+    [myProjects, specializationColorsByName]
   );
 
   // Только исходящие pending-заявки; входящие приглашения отображаются в Header.
@@ -65,12 +68,15 @@ export const useMyProfileParticipant = () => {
           id,
           title: project_title,
           tag: project_role_name,
+          tagColor: project_role_name
+            ? (specializationColorsByName.get(project_role_name) ?? null)
+            : null,
           href:
             Number.isInteger(project_id) && project_id > 0
               ? `/projects/${project_id}`
               : undefined,
         })),
-    [applications]
+    [applications, specializationColorsByName]
   );
 
   // Видимость профиля: PATCH /users/me/.

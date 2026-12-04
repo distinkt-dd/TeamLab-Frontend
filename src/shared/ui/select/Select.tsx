@@ -23,6 +23,12 @@ interface SelectBaseProps {
   id?: string;
   name?: string;
   labelText?: string;
+  /**
+   * 'inside' — подпись показывается внутри поля (поведение по умолчанию);
+   * 'top' — подпись над полем, внутри поля — выбранное значение или `placeholder`.
+   */
+  labelPosition?: 'inside' | 'top';
+  placeholder?: string;
   options: Option[];
   disabled?: boolean;
   required?: boolean;
@@ -81,6 +87,8 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
       id,
       name,
       labelText,
+      labelPosition = 'inside',
+      placeholder,
       options,
       disabled,
       required,
@@ -92,6 +100,8 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
     } = props;
     const isMultiple = props.multiple === true;
     const isTagSelect = (variant ?? 'default') === 'tags';
+    // Вариант с подписью над полем: внутри поля подставляется placeholder.
+    const isLabelOnTop = labelPosition === 'top';
 
     const generatedId = useId();
     const selectId = id || generatedId;
@@ -132,7 +142,8 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
 
     const displayText = isMultiple
       ? (labelText ?? '')
-      : (selectedOption?.label ?? labelText ?? '');
+      : (selectedOption?.label ??
+        (isLabelOnTop ? (placeholder ?? '') : (labelText ?? '')));
     const hasValue = isMultiple
       ? selectedOptions.length > 0
       : Boolean(selectedOption);
@@ -252,6 +263,11 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
           .join(' ')}
         ref={containerRef}
       >
+        {labelText && isLabelOnTop && (
+          <label className={styles.labelTop} htmlFor={selectId}>
+            {labelText}
+          </label>
+        )}
         {name &&
           (isMultiple ? (
             selectedValues.map((value) => (

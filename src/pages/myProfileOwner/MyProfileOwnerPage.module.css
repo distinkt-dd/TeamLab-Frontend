@@ -102,3 +102,28 @@
 .createProject {
   width: 20%;
 }
+
+/* Тёмная тема (макет «Личный кабинет» владельца): картинка та же, что в кабинете участника */
+:global([data-theme='dark']) .container::before {
+  top: 36px;
+  bottom: auto;
+  height: auto;
+  aspect-ratio: 37 / 27;
+  background-image:
+    linear-gradient(0deg, rgba(34, 42, 74, 0.4), rgba(34, 42, 74, 0.4)),
+    url('../myProfileParticipant/assets/704e1afa5bbdc3db8e897ab1e0500a39408a04ac.png');
+  background-position: center top;
+  background-size: 100% 100%;
+}
+
+:global([data-theme='dark']) .navButton {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .navButton:hover {
+  color: var(--night-accent-violet-color, #b2a9ff);
+}
+
+:global([data-theme='dark']) .requestsBadge {
+  color: var(--neutral-default-color, #ffffff);
+}

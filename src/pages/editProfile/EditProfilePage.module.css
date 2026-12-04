@@ -151,13 +151,46 @@
   padding-bottom: 12px;
 }
 
-/* Блок «Соцсеть»: ряд с переносом, как в кадре Conect. */
+/* Поле «Время активной работы, ч/нед» — обычный инпут: нативные стрелки
+   шага (увеличение/уменьшение) скрыты, значение вводится с клавиатуры. */
+.fields input[type='number'] {
+  appearance: textfield;
+  -webkit-appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.fields input[type='number']::-webkit-outer-spin-button,
+.fields input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Блок «Соцсеть»: строки «селект + ссылка». Селект занимает свою строку
+   целиком — иначе при выборе короткого значения («VK») ряд перестраивался,
+   и поле ссылки прыгало на строку выше. */
 .connectSection {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Одна соцсеть: селект сверху, ссылка и кнопки — под ним. */
+.connectRow {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+/* Ссылка занимает свободное место, кнопки держат свою ширину. */
+.connectRowFields {
+  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 13px 16px;
+  gap: 16px;
+}
+
+/* Селект растянут на всю строку: стрелка прижата к правому краю поля. */
+.socialSelect > svg {
+  margin-left: auto;
 }
 
 .linkField {
@@ -252,7 +285,7 @@
 
 .bioTextarea {
   box-sizing: border-box;
-  flex: 1 1 auto;
+  /*   flex: 1 1 auto; */
   width: 100%;
   min-height: 0;
   padding: 16px 24px;
@@ -461,6 +494,7 @@
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
   border-radius: 20px;
+  padding: 10px;
 }
 
 /* Логотип работы: 180px со скруглением; пока файл не загружен —
@@ -678,4 +712,106 @@
   .workContent {
     padding: 24px;
   }
+}
+
+:global([data-theme='dark']) .logoSection,
+:global([data-theme='dark']) .workSection,
+:global([data-theme='dark']) .workCard {
+  background: var(--gradient-night);
+}
+
+:global([data-theme='dark']) .roundButton,
+:global([data-theme='dark']) .roundButton:hover {
+  background: var(--gradient-night);
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .field__select {
+  color: var(--neutral-default-color);
+  border-color: var(--line-color-white);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'><path d='M3 5l4 4 4-4' stroke='%23FFFFFF' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+
+:global([data-theme='dark']) .field__select:invalid {
+  color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .field__select:hover {
+  border-color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .field__select:focus {
+  border-color: var(--accent-orange-color);
+}
+
+:global([data-theme='dark']) .field__select option {
+  color: var(--neutral-default-color);
+  background: var(--night-card-color);
+}
+
+:global([data-theme='dark']) .bioTextarea {
+  color: var(--neutral-default-color);
+  border-color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .bioTextarea::placeholder {
+  color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .bioTextarea:hover {
+  border-color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .bioTextarea:focus {
+  border-color: var(--accent-orange-color);
+}
+
+:global([data-theme='dark']) .avatarAction,
+:global([data-theme='dark']) .workActionButton,
+:global([data-theme='dark']) .workTitle,
+:global([data-theme='dark']) .workText,
+:global([data-theme='dark']) .hintText {
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .avatarAction:hover:not(:disabled),
+:global([data-theme='dark']) .workActionButton:hover:not(:disabled) {
+  color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .avatarStatus,
+:global([data-theme='dark']) .skills,
+:global([data-theme='dark']) .worksEmptyText,
+:global([data-theme='dark']) .worksStatus {
+  color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .skillsLevel,
+:global([data-theme='dark']) .skillsItem {
+  border-bottom-color: var(--line-color-white);
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .worksEmpty {
+  border-color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .workTechnologies .workTag {
+  border-color: var(--line-color-white);
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .workLink {
+  border-bottom-color: var(--line-color-white);
+  color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .workLink:hover {
+  border-bottom-color: var(--neutral-default-color);
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .hintClose {
+  border-color: var(--line-color-white);
+  color: var(--neutral-default-color);
 }

@@ -83,6 +83,20 @@
   border-color: var(--neutral-secondary-color, rgba(44, 44, 46, 1));
 }
 
+/* Вариант labelPosition="top": подпись стоит над полем, поэтому внутри
+   поля не нужен отступ под неё — текст и плейсхолдер по центру. */
+.withLabelOnTop {
+  padding-top: 0;
+}
+
+/* Подпись над полем: статичная, без всплытия и уменьшения. */
+.labelTop {
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 150%;
+  color: var(--line-color, rgba(44, 44, 46, 0.4));
+}
+
 .withError {
   border-color: var(--accent-red-color, rgba(251, 76, 71, 1));
 }

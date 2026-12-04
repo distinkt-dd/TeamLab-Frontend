@@ -1,5 +1,6 @@
 import { getServices, useAppSelector } from '@app';
 import {
+  CURRENT_USER_QUERY_KEY,
   UserService,
   currentUserInvitationsQueryKey,
   currentUserNotificationsQueryKey,
@@ -54,6 +55,19 @@ export const PersonalMenu = () => {
     enabled: isAuthenticated && isOwner && Boolean(user?.id),
   });
 
+  // В слайсе auth лежит только краткий профиль (без owned_project_ids),
+  // поэтому список проектов владельца берём из GET /users/me/.
+  const { data: currentUser } = useQuery({
+    queryKey: CURRENT_USER_QUERY_KEY,
+    queryFn: () => userService.getCurrent(),
+    enabled: isAuthenticated && isOwner && Boolean(user?.id),
+  });
+
+  // У владельца проект один — «Настройки» открывают его последний проект;
+  // если проектов ещё нет, остаётся маршрут создания проекта.
+  const ownerProjectIds = currentUser?.owned_project_ids ?? [];
+  const ownerProjectId = ownerProjectIds[ownerProjectIds.length - 1];
+
   const pendingApplicationsCount = useMemo(
     () =>
       (ownerNotifications ?? []).filter(
@@ -86,13 +100,22 @@ export const PersonalMenu = () => {
     };
   }, [isOpen]);
 
-  const links = [
-    ...(user?.account_type === 'owner'
-      ? [{ text: 'Участники', path: '/participants' }]
-      : [{ text: 'Проекты', path: '/projects' }]),
-    { text: 'Профиль', path: '/my-profile' },
-    { text: 'Настройки', path: '/edit-profile' },
-  ];
+  const links = isOwner
+    ? [
+        { text: 'Участники', path: '/participants' },
+        { text: 'Профиль', path: '/my-profile' },
+        {
+          text: 'Настройки',
+          path: ownerProjectId
+            ? `/edit-project/${ownerProjectId}`
+            : '/edit-project',
+        },
+      ]
+    : [
+        { text: 'Проекты', path: '/projects' },
+        { text: 'Профиль', path: '/my-profile' },
+        { text: 'Настройки', path: '/edit-profile' },
+      ];
 
   return (
     <div

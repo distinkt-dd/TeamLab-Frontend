@@ -580,7 +580,10 @@ export const ProjectCardPage: React.FC = () => {
                     : 'Добавить проект в избранное'
                 }
               >
-                <Icon name="like" size={44} />
+                <Icon
+                  name={project.is_favorited ? 'likeFilled' : 'like'}
+                  size={44}
+                />
               </button>
 
               <div className={styles.searchCardContent}>

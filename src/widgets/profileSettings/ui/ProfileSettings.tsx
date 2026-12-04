@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ProjectTagColor } from '@entities/project';
 import type { ProfileVisibility } from '@entities/user/types';
 import { Icon } from '@shared/icons';
 import { Button, Tag } from '@shared/ui';
@@ -12,6 +13,7 @@ export interface ProfileWaitingItem {
   id: number;
   title: string;
   tag?: string | null;
+  tagColor?: ProjectTagColor | null;
   href?: string;
 }
 
@@ -123,7 +125,12 @@ export const ProfileSettings: React.FC<ProfileSettingsProps> = ({
                         </span>
                       )}
                       {item.tag && (
-                        <Tag className={styles.waitingTag}>{item.tag}</Tag>
+                        <Tag
+                          className={styles.waitingTag}
+                          bgColor={item.tagColor ?? 'neutral'}
+                        >
+                          {item.tag}
+                        </Tag>
                       )}
                     </li>
                   ))}

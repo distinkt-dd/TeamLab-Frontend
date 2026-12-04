@@ -156,3 +156,45 @@
   text-align: center;
   color: var(--accent-purple-color);
 }
+
+:global([data-theme='dark']) .pool {
+  background: var(--gradient-night);
+}
+
+:global([data-theme='dark']) .poolTitle,
+:global([data-theme='dark']) .cardTitle {
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .poolEmpty,
+:global([data-theme='dark']) .cardEmpty {
+  color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .card {
+  border-color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .pool .poolTag {
+  border-color: var(--line-color-white);
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .tagButton:hover .poolTag {
+  background: var(--gradient-night);
+}
+
+:global([data-theme='dark']) .card .cardTag {
+  background: var(--gradient-night);
+  border-color: var(--line-color-white);
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .tagButton:hover .cardTag {
+  border-color: var(--night-accent-violet-color);
+  color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .hint {
+  color: var(--night-accent-violet-color);
+}
