@@ -34,8 +34,20 @@ export const useSpecializationColors = (api: Api) => {
     );
   }, [fieldsQuery.data, specializationsQuery.data]);
 
+  const specializationColorsByName = useMemo(
+    () =>
+      new Map(
+        (specializationsQuery.data ?? []).map((specialization) => [
+          specialization.name,
+          specializationColors.get(specialization.id) ?? 'neutral',
+        ])
+      ),
+    [specializationsQuery.data, specializationColors]
+  );
+
   return {
     specializationColors,
+    specializationColorsByName,
     fields: fieldsQuery.data,
     specializations: specializationsQuery.data,
     isPending: fieldsQuery.isPending || specializationsQuery.isPending,

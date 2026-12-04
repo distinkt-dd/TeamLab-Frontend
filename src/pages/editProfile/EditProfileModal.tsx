@@ -1,4 +1,5 @@
 import { useEffect, useId } from 'react';
+import { createPortal } from 'react-dom';
 import { Button } from '@shared/ui';
 import styles from './EditProfileModal.module.css';
 
@@ -41,12 +42,17 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isSaving, onClose]);
 
+  useEffect(() => {
+    document.documentElement.classList.add('is-lock');
+    return () => document.documentElement.classList.remove('is-lock');
+  }, []);
+
   const contentClasses = [
     styles.content,
     size === 'wide' ? styles.contentWide : styles.contentNarrow,
   ].join(' ');
 
-  return (
+  return createPortal(
     <div
       className={styles.overlay}
       role="dialog"
@@ -85,6 +91,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
           </Button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

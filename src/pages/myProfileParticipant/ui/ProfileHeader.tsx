@@ -18,9 +18,6 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       <section className={styles.section}>
         <h2 className={styles.title}>Личный кабинет</h2>
         <div className={styles.navItems}>
-          <Button className={styles.navButton} iconName="notifications">
-            Уведомления
-          </Button>
           <Button
             className={styles.navButton}
             iconName="like"

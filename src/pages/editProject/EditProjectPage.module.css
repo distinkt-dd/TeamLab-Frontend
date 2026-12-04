@@ -1113,3 +1113,125 @@
     margin-top: 64px;
   }
 }
+
+:global([data-theme='dark']) .projectCard,
+:global([data-theme='dark']) .settingsContent,
+:global([data-theme='dark']) .skillsHeader,
+:global([data-theme='dark']) .participantPanel,
+:global([data-theme='dark']) .benefitsContent,
+:global([data-theme='dark']) .emptyParticipantEditor,
+:global([data-theme='dark']) .stateCard,
+:global([data-theme='dark']) .state,
+:global([data-theme='dark']) .error {
+  background: var(--gradient-night);
+}
+
+:global([data-theme='dark']) .projectImage,
+:global([data-theme='dark']) .imagePlaceholder {
+  border-color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .placeholderHead,
+:global([data-theme='dark']) .placeholderBody {
+  background-color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .imageState,
+:global([data-theme='dark']) .imageActionButton,
+:global([data-theme='dark']) .skillName,
+:global([data-theme='dark']) .saveMessage,
+:global([data-theme='dark']) .addItemButton,
+:global([data-theme='dark']) .participantListItemClose,
+:global([data-theme='dark']) .repeatableMeta button,
+:global([data-theme='dark']) .textareaField textarea,
+:global([data-theme='dark']) .repeatableItem textarea,
+:global([data-theme='dark']) .skillDescriptions textarea,
+:global([data-theme='dark']) .participantTab,
+:global([data-theme='dark']) .participantTabActive,
+:global([data-theme='dark']) .participantListItemButton,
+:global([data-theme='dark']) .participantListItemButtonActive,
+:global([data-theme='dark']) .participantListItemButtonError {
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .imageOperationStatus,
+:global([data-theme='dark']) .emptyParticipants,
+:global([data-theme='dark']) .participantEditorHeader > p,
+:global([data-theme='dark']) .participantPlaceholder p,
+:global([data-theme='dark']) .repeatableMeta,
+:global([data-theme='dark']) .counter {
+  color: var(--line-color-white);
+}
+
+:global([data-theme='dark']) .imageActionButton:hover:not(:disabled),
+:global([data-theme='dark']) .imageActionButton:focus-visible {
+  border-color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .imageActionButton:hover:not(:disabled),
+:global([data-theme='dark']) .imageActionButton:focus-visible,
+:global([data-theme='dark']) .addItemButton:hover,
+:global([data-theme='dark']) .addItemButton:focus-visible {
+  color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .participantTab {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:global([data-theme='dark']) .participantTab:hover,
+:global([data-theme='dark']) .participantTabError:hover {
+  outline-color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .participantListItemButton {
+  background-color: rgba(44, 44, 46, 0.6);
+}
+
+:global([data-theme='dark']) .participantListItemButtonActive {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+:global([data-theme='dark']) .participantListItemButtonError {
+  background-color: rgba(251, 76, 71, 0.18);
+}
+
+:global([data-theme='dark']) .participantListItemButton:hover,
+:global([data-theme='dark']) .participantListItemButtonActive:hover,
+:global([data-theme='dark']) .participantListItemButtonError:hover,
+:global([data-theme='dark']) .participantListItemButton:focus-visible,
+:global([data-theme='dark']) .participantListItemButtonActive:focus-visible,
+:global([data-theme='dark']) .participantListItemButtonError:focus-visible {
+  border-color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .participantListItemClose:hover,
+:global([data-theme='dark']) .participantListItemClose:focus-visible {
+  background-color: rgba(251, 76, 71, 0.18);
+}
+
+:global([data-theme='dark']) .imageActionButton svg [stroke='#2C2C2E'],
+:global([data-theme='dark']) .participantListItemClose svg [stroke='#2C2C2E'],
+:global([data-theme='dark']) .addItemButton svg [stroke='#2C2C2E'],
+:global([data-theme='dark']) .skillTagButton svg [stroke='#2C2C2E'] {
+  stroke: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .addItemButton svg {
+  background: var(--gradient-night);
+}
+
+:global([data-theme='dark']) .skillTagButton > span {
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .skillTagButton:hover,
+:global([data-theme='dark']) .skillTagButton:focus-visible {
+  outline-color: var(--night-accent-violet-color);
+}
+
+:global([data-theme='dark']) .addParticipantSelect button,
+:global([data-theme='dark']) .projectMetaControls button,
+:global([data-theme='dark']) .selectField button {
+  background-color: rgba(44, 44, 46, 0.6);
+}

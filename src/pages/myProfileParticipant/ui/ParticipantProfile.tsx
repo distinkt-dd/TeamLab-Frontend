@@ -79,14 +79,16 @@ export const ParticipantProfile: React.FC<ParticipantProfileProps> = ({
           </div>
         </div>
         <div className={styles.tags}>
-          <Tag>{user.city ?? 'Не указано'}</Tag>
-          <Tag>{user.specialization_name ?? 'Не указано'}</Tag>
-          <Tag>
+          <Tag bgColor="turquoise">{user.city ?? 'Не указано'}</Tag>
+          <Tag bgColor="blue">{user.specialization_name ?? 'Не указано'}</Tag>
+          <Tag bgColor="yellow">
             {user.work_format
               ? workFormatLabels[user.work_format]
               : 'Не указано'}
           </Tag>
-          <Tag>{user.level ? levelLabels[user.level] : 'Не указано'}</Tag>
+          <Tag bgColor="green">
+            {user.level ? levelLabels[user.level] : 'Не указано'}
+          </Tag>
         </div>
         <div className={styles.buttonsSection}>
           <Button className={styles.iconButton} iconName="trashM"></Button>

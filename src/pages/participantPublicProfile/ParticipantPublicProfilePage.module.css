@@ -415,12 +415,14 @@
     cover no-repeat;
 }
 
+/* Отступ содержимого по макету artwork 8: 32px со всех сторон,
+   столько же от картинки (в макете это gap 32px у карточки) */
 .workContent {
   display: flex;
   flex-direction: column;
   gap: 16px;
   min-width: 0;
-  padding: 28px;
+  padding: 32px;
 }
 
 .workContent h3,
@@ -455,7 +457,8 @@
 .workLink {
   align-self: flex-start;
   margin-top: auto;
-  padding-bottom: 4px;
+  /* Паддинг кнопки по макету artwork 8: 8px 4px */
+  padding: 8px 4px;
   border-bottom: 1px solid var(--line-color);
   color: var(--neutral-secondary-color);
   font-size: 16px;

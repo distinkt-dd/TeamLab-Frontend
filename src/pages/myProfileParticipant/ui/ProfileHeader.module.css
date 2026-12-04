@@ -33,3 +33,13 @@
   font-size: 24px;
   color: var(--accent-purple-color);
 }
+
+/* Тёмная тема (макет «Личный кабинет» участника) */
+:global([data-theme='dark']) .backButton,
+:global([data-theme='dark']) .navButton {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .navButton:hover {
+  color: var(--night-accent-violet-color, #b2a9ff);
+}

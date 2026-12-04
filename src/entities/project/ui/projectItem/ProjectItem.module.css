@@ -275,3 +275,11 @@
 :global([data-theme='dark']) .tag {
   color: var(--neutral-default-color);
 }
+
+:global([data-theme='dark']) .iconButton svg [stroke='#2C2C2E'] {
+  stroke: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .iconButton svg [fill='#2C2C2E'] {
+  fill: var(--neutral-default-color, #ffffff);
+}

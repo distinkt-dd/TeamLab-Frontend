@@ -196,7 +196,7 @@ describe('выпадающее меню Header', () => {
       cy.contains('a', 'Настройки').should(
         'have.attr',
         'href',
-        '/edit-profile'
+        '/edit-project'
       );
       cy.contains('a', 'Проекты').should('not.exist');
     });
@@ -392,8 +392,9 @@ describe('поиск Header', () => {
     cy.get('[aria-label="Каталог поиска"]')
       .contains('button', 'Проекты')
       .should('have.attr', 'aria-pressed', 'true');
-    cy.get('input[aria-label="Поисковый запрос"]')
-      .type('  дизайн & UX  {enter}');
+    cy.get('input[aria-label="Поисковый запрос"]').type(
+      '  дизайн & UX  {enter}'
+    );
 
     cy.wait('@searchedProjects').then(({ request }) => {
       expect(new URL(request.url).searchParams.get('search')).to.equal(
@@ -401,7 +402,10 @@ describe('поиск Header', () => {
       );
     });
     cy.location('pathname').should('eq', '/projects');
-    cy.location('search').should('eq', '?search=%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD+%26+UX');
+    cy.location('search').should(
+      'eq',
+      '?search=%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD+%26+UX'
+    );
     cy.get('input[aria-label="Поисковый запрос"]').should('not.exist');
 
     cy.contains('button', 'Поиск').click();
@@ -433,10 +437,9 @@ describe('поиск Header', () => {
   });
 
   it('выбирает участников по умолчанию для владельца', () => {
-    cy.intercept(
-      { method: 'GET', pathname: '/api/v1/users/' },
-      paginated()
-    ).as('searchedParticipants');
+    cy.intercept({ method: 'GET', pathname: '/api/v1/users/' }, paginated()).as(
+      'searchedParticipants'
+    );
     cy.visit(`${origin}/`, { onBeforeLoad: seedAuth });
 
     cy.contains('button', 'Поиск').click();
@@ -542,7 +545,10 @@ describe('поиск Header', () => {
 
     cy.wait('@searchedProjects');
     cy.location('pathname').should('eq', '/projects');
-    cy.location('search').should('eq', '?search=%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0');
+    cy.location('search').should(
+      'eq',
+      '?search=%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0'
+    );
   });
 
   it('запускает поиск по подсказке и сохраняет фильтры каталога', () => {

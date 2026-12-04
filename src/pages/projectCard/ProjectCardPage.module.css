@@ -1161,9 +1161,16 @@
 :global([data-theme='dark']) .roleListButton,
 :global([data-theme='dark']) .matchingRoleLabel,
 :global([data-theme='dark']) .skillTags .skillTag,
-:global([data-theme='dark']) .favoriteButton,
 :global([data-theme='dark']) .leaveMembershipButton {
   color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .favoriteButton {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .favoriteButton.favoriteButtonActive {
+  color: var(--accent-pink-color);
 }
 
 :global([data-theme='dark']) .searchCard,

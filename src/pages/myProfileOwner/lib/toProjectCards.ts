@@ -1,9 +1,11 @@
 import type {
   ProjectCardItem,
   ProjectCardMember,
+  ProjectCardTag,
   ProjectDetail,
   ProjectMemberCard,
   ProjectRole,
+  ProjectTagColor,
 } from '@entities/project/types';
 
 const toProjectMember = (
@@ -24,7 +26,27 @@ const toProjectMember = (
   ),
 });
 
-export const toProjectCards = (projects: ProjectDetail[]): ProjectCardItem[] =>
+const toProjectTags = (
+  roles: ProjectRole[],
+  specializationColors?: ReadonlyMap<number, ProjectTagColor>
+): ProjectCardTag[] => {
+  const tags = roles
+    .filter((role): role is ProjectRole & { specialization_name: string } =>
+      Boolean(role.specialization_name)
+    )
+    .map((role) => ({
+      id: role.specialization_id,
+      color: specializationColors?.get(role.specialization_id) ?? 'neutral',
+      label: role.specialization_name,
+    }));
+
+  return Array.from(new Map(tags.map((tag) => [tag.id, tag])).values());
+};
+
+export const toProjectCards = (
+  projects: ProjectDetail[],
+  specializationColors?: ReadonlyMap<number, ProjectTagColor>
+): ProjectCardItem[] =>
   projects.map((project) => {
     const members = project.members ?? [];
 
@@ -32,7 +54,7 @@ export const toProjectCards = (projects: ProjectDetail[]): ProjectCardItem[] =>
       id: project.id,
       name: project.title,
       image: project.image ?? undefined,
-      tags: [],
+      tags: toProjectTags(project.roles, specializationColors),
       members: project.roles.map((role) => toProjectMember(role, members)),
     };
   });

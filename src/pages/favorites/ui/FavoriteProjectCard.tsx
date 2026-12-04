@@ -37,7 +37,7 @@ export const FavoriteProjectCard: React.FC<FavoriteProjectCardProps> = ({
       disabled={isRemoving}
       aria-label={`Убрать проект «${project.name}» из избранного`}
     >
-      <Icon name="like" size={44} />
+      <Icon name="likeFilled" size={44} />
     </button>
   );
 

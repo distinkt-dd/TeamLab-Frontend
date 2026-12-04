@@ -219,3 +219,17 @@
     width: 100%;
   }
 }
+
+/* Тёмная тема (макета нет, по общим правилам темы проекта — как строки проектов в каталоге) */
+:global([data-theme='dark']) .card {
+  background: var(--gradient-night);
+  backdrop-filter: blur(15px);
+}
+
+:global([data-theme='dark']) .name {
+  color: var(--text-primary-color);
+}
+
+:global([data-theme='dark']) .tag {
+  color: var(--neutral-default-color);
+}

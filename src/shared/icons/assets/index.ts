@@ -20,6 +20,7 @@ export { default as Grid } from './grid.svg?react';
 export { default as LeftM } from './left-m.svg?react';
 export { default as LeftS } from './left-s.svg?react';
 export { default as Like } from './like.svg?react';
+export { default as LikeFilled } from './like-filled.svg?react';
 export { default as Minus } from './minus.svg?react';
 export { default as Moon } from './moon.svg?react';
 export { default as Notifications } from './notifications.svg?react';

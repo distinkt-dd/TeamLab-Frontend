@@ -41,6 +41,7 @@ import type { WorkDraft } from './WorksModal';
 import { Button, Input, Tag } from '@shared/ui';
 import { Icon } from '@shared/icons';
 import { Select } from '@shared/ui/select';
+import { useNavigate } from 'react-router-dom';
 import defaultAvatar from './assets/logo.svg';
 
 // Подписи статуса поиска: для опыта и занятости карты уже есть в @entities/user/mapped.
@@ -99,6 +100,13 @@ const toOptions = (labels: Record<string, string>) =>
 // Модалки блока «Мои навыки»: выбор навыков и распределение по уровням.
 type SkillsModalName = 'skills' | 'levels';
 
+// Строка блока «Соцсеть»: ключ соцсети из social_links и ссылка.
+// Строк может быть несколько — их добавляет и удаляет пользователь.
+interface SocialLinkRow {
+  social: string;
+  link: string;
+}
+
 // Черновик полей блока «Коротко о себе»: правки хранятся
 // локально до отправки PATCH /users/me/.
 interface WorkFieldsDraft {
@@ -110,14 +118,18 @@ interface WorkFieldsDraft {
   searchStatus: string;
   level: string;
   employmentType: string;
-  social: string;
-  socialLink: string;
-  socialLinks: SocialLinks;
+  socialRows: SocialLinkRow[];
 }
 
+const createSocialRow = (social = '', link = ''): SocialLinkRow => ({
+  social,
+  link,
+});
+
 const toWorkFieldsDraft = (user: CurrentUser): WorkFieldsDraft => {
-  const socialLinks = { ...(user.social_links ?? {}) };
-  const [social = '', socialLink = ''] = Object.entries(socialLinks)[0] ?? [];
+  const socialRows = Object.entries(user.social_links ?? {}).map(
+    ([social, link]) => createSocialRow(social, link ?? '')
+  );
 
   return {
     name: user.display_name,
@@ -128,9 +140,8 @@ const toWorkFieldsDraft = (user: CurrentUser): WorkFieldsDraft => {
     searchStatus: user.search_status ?? '',
     level: user.level ?? '',
     employmentType: user.employment_type ?? '',
-    social,
-    socialLink,
-    socialLinks,
+    // Строка нужна всегда: в ней добавляют первую соцсеть.
+    socialRows: socialRows.length > 0 ? socialRows : [createSocialRow()],
   };
 };
 
@@ -152,6 +163,7 @@ const getActionErrorText = (error: unknown, fallback: string): string => {
 export const EditProfilePage: React.FC = () => {
   const { api } = getServices();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const userService = useMemo(() => new UserService(api), [api]);
   const fieldService = useMemo(() => new FieldService(api), [api]);
   const specializationService = useMemo(
@@ -242,36 +254,48 @@ export const EditProfilePage: React.FC = () => {
     setDraft({ ...fields, [key]: value });
   };
 
-  const handleSocialChange = (social: string) => {
+  // Смена соцсети в строке не трогает уже введённую ссылку.
+  const handleSocialChange = (index: number, social: string) => {
     setProfileError(null);
     setProfileStatus(null);
     setDraft({
       ...fields,
-      social,
-      socialLink: fields.socialLinks[social as keyof SocialLinks] ?? '',
+      socialRows: fields.socialRows.map((row, rowIndex) =>
+        rowIndex === index ? { ...row, social } : row
+      ),
     });
   };
 
-  const handleSocialLinkChange = (socialLink: string) => {
+  const handleSocialLinkChange = (index: number, link: string) => {
     setProfileError(null);
     setProfileStatus(null);
     setDraft({
       ...fields,
-      socialLink,
-      socialLinks: fields.social
-        ? {
-            ...fields.socialLinks,
-            [fields.social]: socialLink,
-          }
-        : fields.socialLinks,
+      socialRows: fields.socialRows.map((row, rowIndex) =>
+        rowIndex === index ? { ...row, link } : row
+      ),
     });
   };
 
-  const handleAddSocialLink = () => {
-    if (!fields.social || !fields.socialLink.trim()) return;
-    setDraft({ ...fields, social: '', socialLink: '' });
+  // «+» в строке добавляет ещё одну пустую соцсеть.
+  const handleSocialRowAdd = () => {
     setProfileError(null);
-    setProfileStatus('Ссылка добавлена в черновик.');
+    setProfileStatus(null);
+    setDraft({
+      ...fields,
+      socialRows: [...fields.socialRows, createSocialRow()],
+    });
+  };
+
+  const handleSocialRowRemove = (index: number) => {
+    setProfileError(null);
+    setProfileStatus(null);
+    const rest = fields.socialRows.filter((_, rowIndex) => rowIndex !== index);
+    setDraft({
+      ...fields,
+      // Последнюю строку очищаем, а не убираем: иначе заполнять будет нечего.
+      socialRows: rest.length > 0 ? rest : [createSocialRow()],
+    });
   };
 
   const refreshCurrentUser = () =>
@@ -332,8 +356,20 @@ export const EditProfilePage: React.FC = () => {
       throw new Error('Нагрузка должна быть целым числом от 1 до 168.');
     }
 
-    if (fields.socialLink.trim() && !fields.social) {
-      throw new Error('Выберите соцсеть для указанной ссылки.');
+    // Строка без выбранной соцсети ничего не сохраняет: ссылка в ней
+    // означает, что соцсеть забыли выбрать.
+    const socialLinks: SocialLinks = {};
+    for (const row of fields.socialRows) {
+      const link = row.link.trim();
+      if (!row.social) {
+        if (link) {
+          throw new Error('Выберите соцсеть для указанной ссылки.');
+        }
+        continue;
+      }
+      if (link) {
+        socialLinks[row.social as keyof SocialLinks] = link;
+      }
     }
 
     let specializationId: number | undefined;
@@ -347,12 +383,6 @@ export const EditProfilePage: React.FC = () => {
         fieldOptions,
         specializations
       );
-    }
-
-    const socialLinks = { ...fields.socialLinks };
-    if (fields.social) {
-      socialLinks[fields.social as keyof SocialLinks] =
-        fields.socialLink.trim();
     }
 
     return {
@@ -401,6 +431,7 @@ export const EditProfilePage: React.FC = () => {
     setDraft(toWorkFieldsDraft(user));
     setProfileError(null);
     setProfileStatus(null);
+    navigate('/my-profile');
   };
 
   const handleSkillsModalOpen = (modal: SkillsModalName) => {
@@ -650,8 +681,9 @@ export const EditProfilePage: React.FC = () => {
                   ))}
                 </select>
               </label>
-              <label className={styles.bioField}>
+              <label className={styles.bioField} htmlFor="bio">
                 <textarea
+                  id="bio"
                   className={styles.bioTextarea}
                   rows={4}
                   value={fields.bio}
@@ -666,19 +698,26 @@ export const EditProfilePage: React.FC = () => {
           <div className={styles.workSection}>
             <div className={styles.fields}>
               <Input
+                aria-label="123"
                 labelText="Имя"
+                labelPosition="top"
+                placeholder="Введите имя"
                 value={fields.name}
                 disabled={isProfileSaving}
                 onChange={(event) => handleChange('name', event.target.value)}
               />
               <Input
                 labelText="Город"
+                labelPosition="top"
+                placeholder="Введите город"
                 value={fields.city}
                 disabled={isProfileSaving}
                 onChange={(event) => handleChange('city', event.target.value)}
               />
               <Input
                 labelText="Время активной работы, ч/нед"
+                labelPosition="top"
+                placeholder="Например, 20"
                 type="number"
                 min={1}
                 max={168}
@@ -690,6 +729,8 @@ export const EditProfilePage: React.FC = () => {
               />
               <Select
                 labelText="Статус поиска"
+                labelPosition="top"
+                placeholder="Выберите статус"
                 options={toOptions(searchStatusLabels)}
                 value={fields.searchStatus}
                 disabled={isProfileSaving}
@@ -698,6 +739,8 @@ export const EditProfilePage: React.FC = () => {
               />
               <Select
                 labelText="Опыт"
+                labelPosition="top"
+                placeholder="Выберите опыт"
                 options={toOptions(UserLevelMapped)}
                 value={fields.level}
                 disabled={isProfileSaving}
@@ -706,6 +749,8 @@ export const EditProfilePage: React.FC = () => {
               />
               <Select
                 labelText="Тип занятости"
+                labelPosition="top"
+                placeholder="Выберите тип занятости"
                 options={toOptions(EmploymentTypeMapped)}
                 value={fields.employmentType}
                 disabled={isProfileSaving}
@@ -715,36 +760,63 @@ export const EditProfilePage: React.FC = () => {
             </div>
 
             <div className={styles.connectSection}>
-              <Select
-                size="S"
-                labelText="Соцсеть"
-                options={toOptions(socialLinkLabels)}
-                value={fields.social}
-                disabled={isProfileSaving}
-                onChange={handleSocialChange}
-              />
-              <div className={styles.linkField}>
-                <Input
-                  labelText="Ссылка на профиль"
-                  placeholder="https://"
-                  type="url"
-                  value={fields.socialLink}
-                  disabled={isProfileSaving}
-                  onChange={(event) =>
-                    handleSocialLinkChange(event.target.value)
-                  }
-                />
-              </div>
-              <Button
-                className={styles.roundButton}
-                iconName="plus"
-                iconSize={24}
-                disabled={
-                  isProfileSaving || !fields.social || !fields.socialLink.trim()
-                }
-                onClick={handleAddSocialLink}
-                aria-label="Добавить соцсеть"
-              />
+              {fields.socialRows.map((row, index) => (
+                <div
+                  className={styles.connectRow}
+                  key={index}
+                  role="group"
+                  aria-label={`Соцсеть ${index + 1}`}
+                >
+                  <Select
+                    size="S"
+                    className={styles.socialSelect}
+                    labelText="Соцсеть"
+                    labelPosition="top"
+                    placeholder="Выберите соцсеть"
+                    options={toOptions(socialLinkLabels)}
+                    value={row.social}
+                    disabled={isProfileSaving}
+                    onChange={(value) => handleSocialChange(index, value)}
+                    fullWidth
+                  />
+                  <div className={styles.connectRowFields}>
+                    <div className={styles.linkField}>
+                      <Input
+                        labelText="Ссылка на профиль"
+                        labelPosition="top"
+                        placeholder="https://"
+                        type="url"
+                        value={row.link}
+                        disabled={isProfileSaving}
+                        onChange={(event) =>
+                          handleSocialLinkChange(index, event.target.value)
+                        }
+                      />
+                    </div>
+                    {/* «+» добавляет ещё одну соцсеть — как в модалке работ. */}
+                    <Button
+                      className={styles.roundButton}
+                      iconName="plus"
+                      iconSize={24}
+                      disabled={
+                        isProfileSaving || !row.social || !row.link.trim()
+                      }
+                      onClick={handleSocialRowAdd}
+                      aria-label={`Добавить соцсеть после строки ${index + 1}`}
+                    />
+                    {/* Удаление строки — та же иконная кнопка, что у работ. */}
+                    <button
+                      type="button"
+                      className={styles.workActionButton}
+                      disabled={isProfileSaving}
+                      onClick={() => handleSocialRowRemove(index)}
+                      aria-label={`Удалить соцсеть ${index + 1}`}
+                    >
+                      <Icon name="trashM" size={32} aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
