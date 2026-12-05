@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Runtime process markers
+*.pid
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -23,3 +26,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+.kilo
+
+*.code-workspace

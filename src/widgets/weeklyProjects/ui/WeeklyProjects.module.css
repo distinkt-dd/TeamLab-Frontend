@@ -1,0 +1,80 @@
+.section {
+  background: linear-gradient(
+    rgba(254, 255, 255, 1) 0%,
+    var(--accent-purple-color) 100%
+  );
+  padding: 46px 0 65px;
+  position: relative;
+  z-index: 0;
+  overflow-x: clip;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 663px;
+  height: 663px;
+  background-image: url('../assets/fuzz_bg.png');
+  z-index: -1;
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.container {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-inline: 32px;
+}
+
+.title {
+  text-transform: uppercase;
+  padding-bottom: 13px;
+}
+
+.state {
+  min-height: 120px;
+  color: var(--neutral-default-color);
+  font-size: 20px;
+}
+
+.button {
+  color: var(--neutral-default-color);
+  border-color: var(--neutral-default-color);
+  width: 286px;
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding-block: 40px 56px;
+  }
+
+  .container {
+    gap: 28px;
+    padding-inline: 20px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .section {
+  background: linear-gradient(
+    180deg,
+    var(--night-sky-color) 0%,
+    var(--accent-purple-color) 100%
+  );
+}

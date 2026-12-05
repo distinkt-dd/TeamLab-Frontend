@@ -1,0 +1,285 @@
+.item {
+  border-radius: 20px;
+  background: var(--gradient-day);
+  backdrop-filter: blur(10px);
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.team {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-width: 560px;
+}
+
+.teamTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 130%;
+  color: var(--neutral-secondary-color);
+}
+
+.members {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+
+.memberRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1.2fr);
+  align-items: baseline;
+  gap: 16px;
+  min-width: 0;
+}
+
+.memberRole {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 130%;
+  overflow-wrap: anywhere;
+}
+
+.memberParticipants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 130%;
+  color: var(--neutral-secondary-color);
+}
+
+.memberLink {
+  min-width: 0;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+  transition: color var(--transition-duration);
+}
+
+.memberLink:hover {
+  color: var(--accent-purple-color);
+}
+
+.memberLink:focus-visible {
+  outline: 2px solid var(--accent-purple-color);
+  outline-offset: 3px;
+}
+
+.memberVacancy {
+  color: rgba(44, 44, 46, 0.6);
+}
+
+.left {
+  display: flex;
+  gap: 31px;
+  align-items: center;
+}
+
+.image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.imageFallback {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  color: var(--neutral-default-color);
+  background: linear-gradient(
+    145deg,
+    var(--accent-pink-color),
+    var(--accent-purple-color)
+  );
+  font-family: var(--font-family-accent);
+  font-size: 32px;
+  text-transform: uppercase;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 130%;
+  color: var(--neutral-secondary-color);
+  max-inline-size: 347px;
+  letter-spacing: 1%;
+}
+
+.nameLink {
+  border-radius: 4px;
+  transition: color var(--transition-duration);
+}
+
+.nameLink:hover {
+  color: var(--accent-purple-color);
+}
+
+.nameLink:focus-visible {
+  outline: 2px solid var(--accent-purple-color);
+  outline-offset: 3px;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  margin-right: 49px;
+  gap: 35px;
+}
+
+.tags {
+  max-width: 337px;
+  max-height: 74px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow-y: scroll;
+}
+
+.tags::-webkit-scrollbar {
+  width: 4px;
+}
+
+.tags::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.iconButton {
+  border: none;
+  font-size: 24px;
+  line-height: 130%;
+  font-weight: 400;
+}
+
+.iconButton:hover {
+  border: none;
+  font-size: 24px;
+  color: var(--accent-purple-color);
+}
+
+@media (max-width: 900px) {
+  .row {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .right {
+    width: 100%;
+    margin-right: 0;
+    justify-content: space-between;
+  }
+
+  .team {
+    width: 100%;
+    max-width: none;
+  }
+
+  .tags {
+    max-width: min(100%, 500px);
+  }
+}
+
+@media (max-width: 600px) {
+  .item {
+    padding: 20px;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .left {
+    min-width: 0;
+    gap: 16px;
+  }
+
+  .image,
+  .imageFallback {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+  }
+
+  .name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .right {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+    margin-right: 0;
+    gap: 20px;
+  }
+
+  .tags {
+    max-width: none;
+  }
+
+  .memberRow {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
+
+/* Тёмная тема (макеты web_night) */
+:global([data-theme='dark']) .item {
+  background: var(--gradient-night);
+  backdrop-filter: blur(15px);
+}
+
+:global([data-theme='dark']) .name,
+:global([data-theme='dark']) .teamTitle,
+:global([data-theme='dark']) .memberParticipants {
+  color: var(--text-primary-color);
+}
+
+:global([data-theme='dark']) .memberVacancy {
+  color: rgba(247, 242, 244, 0.6);
+}
+
+:global([data-theme='dark']) .tag {
+  color: var(--neutral-default-color);
+}
+
+:global([data-theme='dark']) .iconButton svg [stroke='#2C2C2E'] {
+  stroke: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .iconButton svg [fill='#2C2C2E'] {
+  fill: var(--neutral-default-color, #ffffff);
+}

@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+
+  --font-family-accent: 'Gropled', sans-serif;
+  --font-family-base: 'Inter', sans-serif;
+
+  /* Фон страницы (полотна приложения): один токен на все страницы */
+  --page-background: #ffffff;
+  --background-body: var(--page-background);
+  --text-primary-color: var(--neutral-secondary-color);
+
+  --line-color: rgba(44, 44, 46, 0.4);
+  --line-color-white: rgba(255, 255, 255, 0.4);
+
+  --neutral-default-color: #ffffff;
+  --neutral-secondary-color: #2c2c2e;
+  --neutral-grey-color: rgba(216, 226, 236, 1);
+
+  --accent-red-color: #fb4c47;
+  --accent-pink-color: #ff89ed;
+  --accent-purple-color: #72559b;
+  --accent-dark-purple-color: #271d35;
+  --accent-blue-color: #64a2ff;
+  --accent-orange-color: #fcaf6c;
+
+  --lable-blue-color: rgba(37, 226, 255, 0.4);
+  --lable-green-color: rgba(113, 255, 37, 0.4);
+  --lable-purple-color: rgba(118, 125, 255, 0.4);
+  --lable-pink-color: rgba(255, 37, 244, 0.4);
+  --lable-yellow-color: rgba(255, 220, 37, 0.45);
+  --lable-orange-color: rgba(255, 145, 73, 0.45);
+  --lable-turquoise-color: rgba(31, 201, 181, 0.4);
+
+  --bg-blur: blur(30px);
+
+  --gradient-day: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(161, 150, 197, 0.08) 100%
+  );
+  --gradient-night: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(161, 150, 197, 0.08) 100%
+  );
+}
+
+/* Тёмная тема: значения из макета web_night */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --night-page-color: #271d35;
+  --page-background: var(--night-surface-color);
+  --text-primary-color: #f7f2f4;
+  --line-color: rgba(255, 255, 255, 0.4);
+
+  /* Поверхности тёмной темы: шапка и подвал, карточки, текст */
+  --night-surface-color: #0e111e;
+  --night-card-color: #1f212b;
+  --night-sky-color: #0a0d29;
+  --night-accent-violet-color: #b2a9ff;
+
+  --gradient-night: linear-gradient(
+    180deg,
+    rgba(87, 71, 107, 0.4) 0%,
+    rgba(161, 150, 197, 0.08) 100%
+  );
+}

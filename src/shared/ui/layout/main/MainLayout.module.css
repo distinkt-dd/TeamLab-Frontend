@@ -1,0 +1,13 @@
+.wrapper {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex-grow: 1;
+  position: relative;
+  /* Контекст наложения: декоры страниц с z-index: -1 рисуются над фоном body и под контентом */
+  isolation: isolate;
+}

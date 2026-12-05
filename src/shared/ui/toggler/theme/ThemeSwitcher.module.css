@@ -1,0 +1,78 @@
+.themeSwitcherLabel {
+  position: relative;
+  display: inline-block;
+  width: 88px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.themeSwitcherCheckbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.themeSwitcherSlider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--line-color-white, rgba(255, 255, 255, 0.4));
+  border-radius: 20px;
+  border: 2px solid var(--accent-purple-color);
+  transition: border-color 0.15s ease;
+  overflow: hidden;
+}
+
+.iconContainer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.themeSwitcherSlider::before {
+  content: '';
+  position: absolute;
+  height: 44px;
+  width: 44px;
+  left: -2px;
+  top: -2px;
+  border-radius: 20px;
+  background-color: var(--accent-purple-color);
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.themeSwitcherCheckbox:checked + .themeSwitcherSlider::before {
+  transform: translateX(44px);
+}
+
+.themeSwitcherCheckbox:focus-visible + .themeSwitcherSlider {
+  outline: 2px solid var(--accent-orange-color);
+  outline-offset: 2px;
+}
+
+.icon path {
+  transition: fill 0.15s ease;
+}
+
+.moonIcon path,
+.brightnessIcon path {
+  fill: var(--neutral-secondary-color, #2c2c2e);
+}
+
+.themeSwitcherCheckbox:not(:checked) + .themeSwitcherSlider .moonIcon path {
+  fill: var(--neutral-default-color, #ffffff);
+}
+
+.themeSwitcherCheckbox:checked + .themeSwitcherSlider .brightnessIcon path {
+  fill: var(--neutral-default-color, #ffffff);
+}

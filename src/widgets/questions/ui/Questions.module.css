@@ -1,0 +1,60 @@
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  padding-inline: 32px;
+}
+
+.section {
+  padding: 45px 0 125px;
+  position: relative;
+  scroll-margin-top: 24px;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(254, 255, 255, 1) 0%,
+    var(--accent-purple-color) 100%
+  );
+  z-index: -2;
+}
+
+.title {
+  text-transform: uppercase;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding-block: 40px 72px;
+  }
+
+  .container {
+    gap: 36px;
+    padding-inline: 20px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+}
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .section::before {
+  background: linear-gradient(
+    180deg,
+    var(--night-surface-color) 0%,
+    var(--night-page-color) 40%
+  );
+}

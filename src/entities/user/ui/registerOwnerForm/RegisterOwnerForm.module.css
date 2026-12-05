@@ -1,0 +1,34 @@
+.form {
+  background: var(--gradient-day);
+  backdrop-filter: var(--bg-blur);
+  max-width: 604px;
+  padding: 40px 106px;
+  margin: 32px 0 192px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.errorText {
+  color: var(--accent-red-color, rgba(251, 76, 71, 1));
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: 0.4px;
+}
+
+.button {
+  max-width: 286px;
+  margin: 0 auto;
+}
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .form {
+  background: var(--gradient-night);
+}

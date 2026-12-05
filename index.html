@@ -5,6 +5,26 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>project</title>
+    <script>
+      // Тема выставляется до загрузки бандла, чтобы не было вспышки светлой темы.
+      // Ключ и значения совпадают с `src/features/theme/model/theme.ts`.
+      (function () {
+        try {
+          var stored = localStorage.getItem('teamlab-theme');
+          var isStored = stored === 'light' || stored === 'dark';
+          var isDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = isStored
+            ? stored
+            : isDark
+              ? 'dark'
+              : 'light';
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

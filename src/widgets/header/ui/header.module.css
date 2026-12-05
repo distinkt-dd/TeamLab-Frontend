@@ -1,0 +1,401 @@
+.header {
+  position: relative;
+  z-index: 100;
+  font-family: var(--font-family-base, 'Inter', sans-serif);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 100%;
+  color: var(--neutral-secondary-color, #2c2c2e);
+  background-color: var(--neutral-default-color, #ffffff);
+}
+
+.container {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-block: 18px;
+  padding-inline: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+}
+
+.logoWrapper {
+  width: 73px;
+  flex-shrink: 0;
+  height: 36px;
+  display: flex;
+  align-items: start;
+  justify-content: center;
+}
+
+.logoWrapper:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent-purple-color, #72559b);
+  outline-offset: 4px;
+}
+
+/* Логотипы тем отличаются размером (73×35 и 115×56) — вписываем оба в контейнер */
+.logoWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.nav {
+  width: 453px;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--accent-purple-color, #72559b);
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+
+.link:focus-visible {
+  color: var(--accent-orange-color, #fcaf6c);
+}
+
+.list {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 20px;
+  text-transform: uppercase;
+}
+
+.controlsWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: end;
+  gap: 12px;
+  height: 46px;
+}
+
+.desktopControls {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+
+.mobileMenu {
+  display: none;
+}
+
+.personalWrapper {
+  position: relative;
+  width: 258px;
+  height: 46px;
+  display: flex;
+  align-items: end;
+}
+
+.personalWrapper .personalButton {
+  width: 100%;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  width: 253px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-radius: 20px;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  background: var(
+    --gradient-night,
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(161, 150, 197, 0.08) 100%
+    )
+  );
+  padding: 20px 20px 40px;
+  z-index: 2;
+}
+
+.actionIcons {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(44, 44, 46, 0.6);
+  padding: 0 10.5px 12px;
+}
+
+.ownerActionIcons {
+  justify-content: center;
+  gap: 24px;
+}
+
+.iconWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  outline: none;
+  background: inherit;
+}
+
+.iconWrapper:hover {
+  border-radius: 8px;
+  outline: 1.5px solid var(--accent-purple-color, #72559b);
+}
+
+.iconWrapper:focus-visible {
+  color: var(--accent-orange-color, #fcaf6c);
+}
+
+.iconWrapper.iconWrapperActive {
+  border-radius: 8px;
+  outline: 1.5px solid var(--accent-purple-color, #72559b);
+}
+
+.personalList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.notificationsPanel {
+  min-width: 0;
+}
+
+.notificationList {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.notificationLink,
+.notificationText {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notificationLink {
+  text-decoration: none;
+}
+
+.notificationLink:hover {
+  color: var(--accent-purple-color, #72559b);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.notificationLink:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent-purple-color, #72559b);
+  outline-offset: 3px;
+}
+
+.notificationState {
+  line-height: 1.35;
+}
+
+@media (max-width: 1100px) {
+  .container {
+    display: grid;
+    width: 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px 28px;
+    padding: 16px 32px;
+  }
+
+  .logoWrapper {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .nav {
+    width: 100%;
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .list {
+    justify-content: center;
+    gap: clamp(28px, 8vw, 72px);
+  }
+
+  .controlsWrapper {
+    min-width: 0;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .personalWrapper {
+    width: 220px;
+  }
+
+  .personalWrapper .personalButton {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    font-size: 16px;
+  }
+
+  .container {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding: 12px 20px;
+  }
+
+  .logoWrapper {
+    width: 64px;
+    height: 32px;
+  }
+
+  .logoWrapper img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .nav,
+  .desktopControls {
+    display: none;
+  }
+
+  .controlsWrapper {
+    position: static;
+    height: auto;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mobileMenu {
+    display: block;
+  }
+
+  .mobileMenuButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .mobileMenuButton:focus-visible {
+    outline: 2px solid var(--accent-purple-color, #72559b);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .mobilePanel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 20px;
+    z-index: 21;
+    width: min(300px, calc(100vw - 40px));
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border-radius: 20px;
+    background: var(--neutral-default-color, #fff);
+    box-shadow: 0 8px 24px rgba(44, 44, 46, 0.16);
+  }
+
+  .mobileList {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-transform: uppercase;
+  }
+
+  .mobilePanel .personalWrapper {
+    width: 100%;
+  }
+
+  .mobilePanel .personalButton {
+    font-size: 16px;
+  }
+
+  .mobilePanel .dropdown {
+    right: 0;
+    left: auto;
+    width: min(253px, calc(100vw - 88px));
+    background-color: var(--neutral-default-color, #fff);
+    box-shadow: 0 8px 24px rgba(44, 44, 46, 0.16);
+  }
+
+  .mobileTheme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.notificationsWrapper {
+  position: relative;
+}
+
+.counter {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--accent-pink-color, #ff89ed);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .header {
+  color: var(--neutral-default-color, #ffffff);
+  background-color: var(--night-surface-color);
+}
+
+/* Иконки шапки нарисованы тёмными — на тёмном фоне делаем их светлыми */
+:global([data-theme='dark']) .header svg [stroke='#2C2C2E'] {
+  stroke: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .header svg [fill='#2C2C2E'] {
+  fill: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .actionIcons {
+  border-bottom-color: var(--line-color-white, rgba(255, 255, 255, 0.4));
+}
+
+:global([data-theme='dark']) .mobilePanel {
+  background: var(--night-surface-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+:global([data-theme='dark']) .mobilePanel .dropdown {
+  background-color: var(--night-surface-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}

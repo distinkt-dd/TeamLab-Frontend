@@ -1,0 +1,45 @@
+.backButton {
+  position: static;
+  align-self: flex-start;
+  padding-bottom: 15px;
+}
+
+.section {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.title {
+  text-transform: uppercase;
+}
+
+.navItems {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.navButton {
+  border: none;
+  font-size: 24px;
+  line-height: 130%;
+  font-weight: 400;
+}
+
+.navButton:hover {
+  border: none;
+  font-size: 24px;
+  color: var(--accent-purple-color);
+}
+
+/* Тёмная тема (макет «Личный кабинет» участника) */
+:global([data-theme='dark']) .backButton,
+:global([data-theme='dark']) .navButton {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .navButton:hover {
+  color: var(--night-accent-violet-color, #b2a9ff);
+}

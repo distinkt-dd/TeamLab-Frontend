@@ -1,0 +1,247 @@
+.container {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.fullWidth {
+  width: 100%;
+  flex-shrink: 1;
+}
+
+/* Подпись над полем (labelPosition="top"): статичная, без всплытия. */
+.labelTop {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  line-height: 150%;
+  color: var(--line-color, rgba(44, 44, 46, 0.4));
+}
+
+.trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 1px solid var(--line-color, rgba(44, 44, 46, 0.4));
+  border-radius: 8px;
+  background-color: inherit;
+  font-family: inherit;
+  font-weight: 400;
+  line-height: 132%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sizeL .trigger {
+  height: 60px;
+  padding-inline: 23px;
+  padding-right: 60px;
+  font-size: 20px;
+}
+
+.sizeS .trigger {
+  padding: 12px 20px;
+  font-size: 18px;
+  gap: 4px;
+}
+
+.trigger:focus,
+.trigger:focus-visible {
+  border-color: var(--accent-orange-color, rgba(252, 175, 108, 1));
+  outline: none;
+}
+
+.trigger:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.placeholder {
+  color: var(--line-color, rgba(44, 44, 46, 0.4));
+}
+
+.hasValue {
+  color: var(--neutral-secondary-color, rgba(44, 44, 46, 1));
+}
+
+.value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tagTriggerValue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.tagTriggerLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tagTriggerPlusIcon {
+  flex-shrink: 0;
+}
+
+.tagsDropdown {
+  width: 364px !important;
+  min-width: 364px !important;
+  max-width: 364px !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start;
+  gap: 8px !important;
+}
+
+.tagOption {
+  white-space: normal !important;
+}
+
+.tagOptionHighlighted {
+  outline: 1px solid var(--accent-purple-color, #72559b);
+  outline-offset: 3px;
+}
+
+.arrow {
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.sizeL .arrow {
+  position: absolute;
+  right: 23px;
+  top: 50%;
+  transform: translateY(-50%) scaleY(-1);
+}
+
+.sizeL .arrowOpen {
+  transform: translateY(-50%);
+}
+
+.sizeS .arrow {
+  width: 20px;
+  height: 20px;
+  transform: scaleY(-1);
+}
+
+.sizeS .arrowOpen {
+  transform: none;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: max-content;
+  min-width: 100%;
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid var(--line-color, rgba(44, 44, 46, 0.4));
+  border-radius: 8px;
+  padding: 16px 23px;
+  background-color: var(--neutral-default-color, #ffffff);
+  color: var(--neutral-secondary-color, rgba(44, 44, 46, 1));
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 132%;
+}
+
+.option {
+  list-style: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.optionLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.multiOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.checkbox {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line-color, rgba(44, 44, 46, 0.4));
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.checkboxChecked {
+  background-color: var(--accent-pink-color, #ff89ed);
+  border-color: var(--accent-pink-color, #ff89ed);
+}
+
+.checkIcon path {
+  stroke: var(--neutral-default-color, #ffffff);
+}
+
+.multiOption:hover .checkbox:not(.checkboxChecked),
+.highlighted .checkbox:not(.checkboxChecked) {
+  border-color: var(--accent-pink-color, #ff89ed);
+}
+
+.option:hover,
+.highlighted {
+  color: var(--accent-purple-color, #72559b);
+}
+
+@media (max-width: 600px) {
+  .dropdown {
+    max-width: calc(100vw - 40px);
+  }
+
+  .option {
+    white-space: normal;
+  }
+
+  .tagsDropdown {
+    width: min(364px, calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 40px) !important;
+  }
+}
+
+/* Тёмная тема (макет «Все проекты») */
+:global([data-theme='dark']) .trigger,
+:global([data-theme='dark']) .placeholder,
+:global([data-theme='dark']) .hasValue {
+  color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .sizeS .trigger {
+  border-radius: 4px;
+}
+
+:global([data-theme='dark']) .tagTrigger {
+  border-color: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .trigger svg [stroke='#2C2C2E'] {
+  stroke: var(--neutral-default-color, #ffffff);
+}
+
+:global([data-theme='dark']) .dropdown {
+  background-color: var(--neutral-secondary-color, #2c2c2e);
+  color: var(--neutral-default-color, #ffffff);
+  backdrop-filter: blur(15px);
+  border-radius: 4px;
+}

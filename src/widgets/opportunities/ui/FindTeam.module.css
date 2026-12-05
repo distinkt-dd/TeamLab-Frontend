@@ -1,0 +1,104 @@
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.findTeam {
+  background: var(--gradient-day);
+  backdrop-filter: blur(10px);
+  border-radius: 40px;
+  margin-top: 120px;
+  padding: 69px 0 105px;
+}
+
+.titleContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.title {
+  text-transform: uppercase;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.signature {
+  letter-spacing: -0.4px;
+}
+
+.list {
+  padding-top: 71px;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.list > li {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.list > li > * {
+  width: 100%;
+}
+
+.button {
+  width: 286px;
+  margin-top: 40px;
+}
+
+@media (max-width: 900px) {
+  .findTeam {
+    margin-top: 80px;
+    padding-block: 56px 72px;
+  }
+
+  .container {
+    padding-inline: 32px;
+  }
+
+  .list {
+    flex-direction: column;
+  }
+
+  .list > li > * {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .findTeam {
+    margin-top: 56px;
+    padding-block: 40px 48px;
+    border-radius: 24px;
+  }
+
+  .container {
+    padding-inline: 20px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .list {
+    gap: 16px;
+    padding-top: 36px;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .findTeam {
+  background: linear-gradient(
+    180deg,
+    rgba(87, 71, 107, 0.08) 0%,
+    rgba(161, 150, 197, 0) 100%
+  );
+  backdrop-filter: blur(15px);
+}

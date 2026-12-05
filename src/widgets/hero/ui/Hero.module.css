@@ -1,0 +1,137 @@
+.section {
+  background-image: url('../assets/hero-bg.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  overflow-x: clip;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.buttonContainer {
+  display: flex;
+  gap: 32px;
+  margin-top: 209px;
+}
+
+.signature {
+  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 8%;
+  display: inline-block;
+  line-height: 1.1;
+}
+
+.rightSignature {
+  padding-top: 35px;
+  max-width: 408px;
+  width: 100%;
+}
+
+.accent {
+  color: var(--accent-red-color);
+}
+
+.left {
+  max-width: 660px;
+  padding: 35px 47px 61px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.left::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: calc(-50vw + 50%);
+  background: linear-gradient(
+    rgba(242, 242, 247, 0.5) 0%,
+    rgba(122, 146, 186, 0) 100%
+  );
+  backdrop-filter: blur(10px);
+  z-index: -1;
+}
+
+.title {
+  margin-top: 135px;
+  text-transform: uppercase;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.titleAccent {
+  font-size: 68px;
+}
+
+.titleSignature {
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+@media (max-width: 900px) {
+  .container {
+    padding-inline: 32px;
+  }
+
+  .left {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 0;
+  }
+
+  .rightSignature {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-inline: 20px;
+  }
+
+  .left {
+    padding-block: 24px 40px;
+  }
+
+  .title {
+    margin-top: 72px;
+    font-size: 34px;
+  }
+
+  .titleAccent {
+    font-size: 42px;
+  }
+
+  .buttonContainer {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 72px;
+  }
+
+  .buttonContainer > * {
+    width: 100%;
+  }
+}
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .section {
+  background-color: var(--night-sky-color);
+  background-image: url('../assets/hero-bg-dark.png');
+}
+
+:global([data-theme='dark']) .left::before {
+  background: linear-gradient(
+    4.42deg,
+    rgba(21, 16, 37, 0.6) 33.74%,
+    rgba(122, 146, 186, 0) 103.91%
+  );
+}

@@ -1,0 +1,39 @@
+.card {
+  width: 100%;
+  border: none;
+  background: var(--gradient-day);
+  backdrop-filter: blur(10px);
+  padding: 72px 0;
+  text-align: center;
+  font-size: 24px;
+  letter-spacing: 0.7px;
+  border-radius: 24px;
+  color: inherit;
+  cursor: pointer;
+}
+
+.card:hover,
+.card:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent-purple-color);
+}
+
+.card:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.card:disabled:hover {
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding-block: 36px;
+    font-size: 20px;
+  }
+}
+
+/* Тёмная тема (макет web_night) */
+:global([data-theme='dark']) .card {
+  background: var(--gradient-night);
+}
